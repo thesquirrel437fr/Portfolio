@@ -125,6 +125,14 @@ export function createField({ hero, projects, reduced, onOpen }) {
     return { x: w * (w < NARROW ? 0.84 : 0.8), y: Math.min(low, Math.max(onScreen, underText)) };
   }
 
+  // Where the intro ends. The first group in the list gets the home nearest it,
+  // so on a phone it is the first thing under the text.
+  function focusAt() {
+    const hr = hero.getBoundingClientRect();
+    const text = hero.querySelector('.hero-text')?.getBoundingClientRect();
+    return text ? { x: text.right - hr.left, y: text.bottom - hr.top } : null;
+  }
+
   // Setting a canvas's size clears it, even to the size it already has.
   function sizeCanvas(w, h, dpr) {
     const cw = Math.round(w * dpr), ch = Math.round(h * dpr);
@@ -167,7 +175,7 @@ export function createField({ hero, projects, reduced, onOpen }) {
     setObstacles(world, rects);
     if (!small) {
       view.nozzle = nozzleAt(w, h);
-      layoutHomes(world, view.nozzle);
+      layoutHomes(world, view.nozzle, focusAt());
       sizeLabels();
     }
     Object.assign(view, { w, h, dpr });

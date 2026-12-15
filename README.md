@@ -8,18 +8,22 @@ One page in plain HTML, CSS and JavaScript modules: no framework, no build step,
 
 | Group | Project | Link |
 |-------|---------|------|
-| Security | Incident analysis | `reports/incident-analysis.pdf` |
-| Security | Risk management report | `reports/health-network-risk-report.pdf` |
-| Security | Earthshaker Security | earthshakersecurity.com |
-| School network | School network dashboard | |
-| School network | AI-run web filter | |
-| Lab and agents | Home lab | |
-| Lab and agents | Agent fleet | |
-| Lab and agents | ShortForm Engine | |
+| Pentesting | AI pentest agent | |
+| Pentesting | MCP server scanner | github.com/thesquirrel437fr/mcp-security-audit |
+| Pentesting | Earthshaker Security | earthshakersecurity.com |
+| AI | Agent fleet | |
+| AI | AI-run web filter | |
+| AI | ShortForm Engine | |
+| AI | Home lab | |
+| Defense | Incident analysis | `reports/incident-analysis.pdf` |
+| Defense | Risk management report | `reports/health-network-risk-report.pdf` |
+| Defense | School network dashboard | |
 | Other projects | Trading scanner | |
 | Other projects | WallaWallaCaf | wallawallacaf.tech |
 | Other projects | Rubik's cube solver | |
 | Other projects | Choice Engine | |
+
+The first three groups float in the hero as bubbles. The group marked `data-bubbles="no"` (Other projects) is only in the list, and its projects still open in the dialog.
 
 ## Structure
 
@@ -52,7 +56,7 @@ The `<article>`s are the single source of truth. Without JavaScript they are the
 
 - With `prefers-reduced-motion`, nothing animates. The bubbles sit still in clusters, projects open at once, and figures show their final state.
 - Every bubble is a real `<button>`: Tab moves through them and Enter opens one. Esc, the Close button and browser Back all close the dialog and return focus.
-- "See them as a list" jumps to the same projects as plain text.
+- "See everything as a list" jumps to all the projects as plain text.
 
 ## Development
 

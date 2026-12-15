@@ -532,7 +532,9 @@ function clearance(world, x, y) {
 // Spread home positions over the free space; members of a group (in threes)
 // start side by side at their Plateau distance so they meet as a cluster.
 // With `from` (where the bubbles are blown from), only space they can reach.
-export function layoutHomes(world, from = null) {
+// With `focus`, the first group (the projects listed first) gets whichever of
+// its candidate spots is nearest it, so it sits by the words that introduce it.
+export function layoutHomes(world, from = null, focus = null) {
   const chunks = [], open = new Map();
   for (const b of world.bodies) {
     if (!b.group) { chunks.push([b]); continue; }
@@ -546,14 +548,17 @@ export function layoutHomes(world, from = null) {
   for (const chunk of chunks) {
     const need = chunk[0].R * 1.6;
     const cells = from ? reachableCells(world, chunk[0].R, from) : null;
-    // Best of a few random spots: the one with most room from the homes already
-    // given out (Mitchell's best candidate), so the field fills evenly.
-    let seed = null, room = -Infinity;
-    for (let c = 0; c < SPOT_TRIES; c++) {
+    const lead = focus && chunk === chunks[0];
+    // Best of a few random spots: for the lead group the one nearest the focus;
+    // for the rest the one with most room from the homes already given out
+    // (Mitchell's best candidate), so the field fills evenly.
+    let seed = null, best = -Infinity;
+    for (let c = 0; c < (lead ? SPOT_TRIES * 4 : SPOT_TRIES); c++) {
       const s = randomSpot(world, need, cells);
-      let gap = Infinity;
-      for (const o of taken) gap = Math.min(gap, Math.hypot(s.x - o.x, s.y - o.y) - o.r - need);
-      if (gap > room) { room = gap; seed = s; }
+      let score = Infinity;
+      if (lead) score = -Math.hypot(s.x - focus.x, s.y - focus.y);
+      else for (const o of taken) score = Math.min(score, Math.hypot(s.x - o.x, s.y - o.y) - o.r - need);
+      if (score > best) { best = score; seed = s; }
     }
     taken.push({ x: seed.x, y: seed.y, r: need });
     chunk.forEach((b, k) => {

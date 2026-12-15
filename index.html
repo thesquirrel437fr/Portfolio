@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caleb Howell</title>
-<meta name="description" content="Caleb Howell, cybersecurity student at Walla Walla University: incident and risk reports, network monitoring and filtering tools, a self-run lab, and other projects.">
+<meta name="description" content="Caleb Howell, cybersecurity student at Walla Walla University: an AI agent that runs penetration tests, a scanner for MCP servers, a web application testing consultancy, and incident and risk reports.">
 <meta name="theme-color" content="#0e0c0a">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%230e0c0a' stroke='%23f5a524' stroke-width='2.5'/%3E%3Cpath d='M9.5 12.5a8 8 0 0 1 5-4.6' fill='none' stroke='%23e8e1d4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -31,8 +31,8 @@
   <section class="hero" aria-labelledby="name">
     <div class="hero-text">
       <h1 id="name" class="obstacle">Caleb<br>Howell</h1>
-      <p class="intro obstacle">I study cybersecurity at Walla Walla University. I write up breaches and risk assessments, run a small lab of Windows, Linux and macOS machines, and build the tools that monitor and filter a school network.</p>
-      <p class="intro obstacle">I'm looking for an internship in security or AI tooling.</p>
+      <p class="intro obstacle">I study cybersecurity at Walla Walla University. I build AI agents that run penetration tests, and a scanner that checks the MCP servers agents get their tools from. I also test web applications through my consultancy.</p>
+      <p class="intro obstacle">I'm looking for an internship in penetration testing or AI security.</p>
       <p class="links obstacle">
         <a href="mailto:thesquirrel437@gmail.com">thesquirrel437@gmail.com</a>
         <a href="https://github.com/thesquirrel437fr">GitHub</a>
@@ -42,19 +42,126 @@
     <div class="field" hidden>
       <canvas aria-hidden="true"></canvas>
       <div class="labels" role="group" aria-label="Projects"></div>
-      <p class="readout obstacle"><span class="readout-text">Twelve projects. Drag them around, or click one to open it.</span> <a href="#work">See them as a list</a></p>
+      <p class="readout obstacle"><span class="readout-text">Ten projects in pentesting, AI and defense. Drag them around, or click one to open it.</span> <a href="#work">See everything as a list</a></p>
     </div>
   </section>
 
   <section id="work" class="work" aria-labelledby="work-title">
     <div class="wrap">
       <h2 id="work-title" class="title">Work</h2>
-      <p class="lede">Security reports and the site for my consultancy, the tools I run on a school network, my own lab, and a few things built for fun.</p>
+      <p class="lede">Mostly pentesting and AI, then defensive work, then a few other things I've built.</p>
 
-      <section class="group" aria-labelledby="g-security">
-        <h3 id="g-security">Security</h3>
+      <section class="group" aria-labelledby="g-pentest">
+        <h3 id="g-pentest">Pentesting</h3>
         <div class="entries">
-          <article id="incident-analysis" data-slug="incident-analysis" data-short="Incident analysis" data-weight="3" data-group="security"
+          <article id="pentest-agent" data-slug="pentest-agent" data-short="Pentest agent" data-weight="3" data-group="pentest"
+            data-teaser="An AI agent that runs penetration tests and has to prove every finding before it counts.">
+            <h4>AI pentest agent</h4>
+            <p class="sum">An AI agent for authorized penetration tests, built so its results can be trusted: a separate verifier re-tests every finding before it reaches a report.</p>
+            <ul>
+              <li>A lead agent splits each test into tasks for five specialists: recon, scanning, exploitation, verification and reporting. The tasks form a dependency graph, so each one waits for the work it needs.</li>
+              <li>The verifier assumes a finding is false until it re-runs the proof itself and sees the target change. A tool printing “success” doesn't count. Confirmed findings go on to the report, unproven ones to a person, and rejected ones back to the agent that found them.</li>
+              <li>Each finding keeps its evidence (the target, the exact request and the raw response) and a CVSS score worked out the same way every time.</li>
+              <li>Every command goes through a scope guard that logs its target and, in enforce mode, blocks anything off the allowlist. A kill switch stops the whole crew from outside its process.</li>
+              <li>It solved its first AutoPenBench task, a deliberately vulnerable lab machine, with no help. Getting the benchmark to run on Windows and Docker Desktop took seven fixes.</li>
+            </ul>
+            <p class="tech">Python · Hermes Agent · Docker · Kali Linux · AutoPenBench · PTES · CVSS</p>
+          </article>
+
+          <article id="mcp-scanner" data-slug="mcp-scanner" data-short="MCP scanner" data-weight="2.6" data-group="pentest"
+            data-teaser="Checks the servers AI agents get their tools from for leaked secrets, missing auth and risky tools.">
+            <h4>MCP server scanner</h4>
+            <p class="sum">A command-line scanner for MCP servers, the servers AI agents get their tools from.</p>
+            <ul>
+              <li>Lists a server's tools over JSON-RPC and searches each definition for API keys, tokens, passwords and private keys. Whatever it finds is masked in the report.</li>
+              <li>Flags tools whose definitions show shell commands or file writes, servers with no authentication, and servers with no rate limit.</li>
+              <li>Can call one tool with arguments you choose and check its reply for leaked secrets.</li>
+              <li>Each finding has a severity and a CWE number. The exit code is 1 when anything critical or high turns up, so a CI job fails on it.</li>
+              <li>Writes JSON reports, has 14 unit tests and runs in Docker.</li>
+            </ul>
+            <p class="tech">Python · MCP · JSON-RPC · CWE · Docker</p>
+            <p class="go"><a href="https://github.com/thesquirrel437fr/mcp-security-audit">Code on GitHub</a></p>
+          </article>
+
+          <article id="earthshaker" data-slug="earthshaker" data-short="Earthshaker Security" data-weight="3" data-group="pentest"
+            data-teaser="My consultancy: penetration tests of web applications and APIs, and a free passive scan.">
+            <h4>Earthshaker Security</h4>
+            <p class="sum">My security consultancy. It tests web applications and APIs, and its site gives signed-in customers a free passive scan.</p>
+            <ul>
+              <li>Three engagements: an unauthenticated web application test, an authenticated web application and API test, and a retainer with continuous monitoring and a deep test each quarter.</li>
+              <li>Testing starts only with written authorization, an agreed scope and a set window. Every finding is reproduced before it goes in the report, and a re-test after the fix is included.</li>
+              <li>The free scan checks a domain's DNS records, TLS certificate, security headers, certificate transparency logs and known vulnerabilities, with a PDF report.</li>
+              <li>The site runs on Astro and Cloudflare Pages, with Pages Functions and a D1 database behind accounts, scans and forms. Sign-up is by emailed code, and Turnstile and rate limits guard every form.</li>
+            </ul>
+            <p class="tech">Web application testing · API testing · Astro · Cloudflare Pages · D1 · Turnstile</p>
+            <p class="go"><a href="https://earthshakersecurity.com/">earthshakersecurity.com</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="g-ai">
+        <h3 id="g-ai">AI</h3>
+        <div class="entries">
+          <article id="agent-fleet" data-slug="agent-fleet" data-short="Agent fleet" data-weight="2.5" data-group="ai"
+            data-teaser="Four AI agents on schedules, each with one job.">
+            <h4>Agent fleet</h4>
+            <p class="sum">Four AI agents built on Hermes Agent, each with one job, running on schedules.</p>
+            <ul>
+              <li>The lead agent is the pentest agent, which has its own entry.</li>
+              <li>The markets agent runs nine scheduled strategies on Alpaca, from pre-market analysis to options entries and a daily review.</li>
+              <li>The career agent finds jobs, tracks applications and writes company briefs.</li>
+              <li>The systems agent reviews the others' code and architecture through its own MCP server.</li>
+              <li>They report to a shared Discord channel and reach each other over Tailscale.</li>
+            </ul>
+            <p class="tech">Hermes Agent · MCP · Tailscale · Discord</p>
+          </article>
+
+          <article id="web-filter" data-slug="web-filter" data-short="Web filter" data-weight="2.4" data-group="ai"
+            data-teaser="A school's content filter, run by an AI agent through the vendor's undocumented API.">
+            <h4>AI-run web filter</h4>
+            <p class="sum">A school's content filter, operated by an AI agent through the vendor's undocumented REST API.</p>
+            <ul>
+              <li>The agent handles login tokens, device registration, policy reads, and updates to signatures and URL lists.</li>
+              <li>More than 9,000 sites are blocked by policy across campus.</li>
+              <li>Version 2 replaced a 403-domain blocklist with gaming, streaming and social rules that still allow YouTube, Instagram and Spotify for class.</li>
+              <li>Blocks VPNs, proxies and tunnels (NordVPN, ExpressVPN, ProtonVPN, Surfshark, Tor, WireGuard, WARP) and leaves Tailscale open for staff.</li>
+              <li>Per-student allowlists by class period, alerts that name who hit a blocked site, a per-device kill switch, and a CIPA compliance audit.</li>
+            </ul>
+            <p class="tech">Python · Hermes Agent · REST API · CIPA</p>
+          </article>
+
+          <article id="shortform" data-slug="shortform" data-short="ShortForm Engine" data-weight="1.9" data-group="ai"
+            data-teaser="Vertical short videos made start to finish on my own machines.">
+            <h4>ShortForm Engine</h4>
+            <p class="sum">Makes vertical short videos from start to finish without any paid service.</p>
+            <ul>
+              <li>Ollama writes the script and a local text-to-speech model voices it.</li>
+              <li>FFmpeg combines the voice, an animated avatar and gameplay footage into a 1080×1920 MP4.</li>
+              <li>The work is split between the Mac mini and the PC's RTX 3080.</li>
+            </ul>
+            <p class="tech">Python · Ollama · FFmpeg · text-to-speech</p>
+          </article>
+
+          <article id="home-lab" data-slug="home-lab" data-short="Home lab" data-weight="1.8" data-group="ai"
+            data-teaser="A Windows PC and a Mac mini that host my VMs, local models and agents.">
+            <h4>Home lab</h4>
+            <p class="sum">A Windows PC and a Mac mini, set up to keep running without anyone signed in.</p>
+            <ul>
+              <li>The Windows PC runs two headless Debian 13 VMs in VMware Workstation. They start at boot and I manage them over SSH.</li>
+              <li>The Mac mini serves local language models through Ollama to the other machines.</li>
+              <li>Tailscale access rules limit each tagged machine to the ports it needs.</li>
+              <li>It hosts my AI agents and a Minecraft server for campus, with nightly backups.</li>
+              <li>Campus DNS silently ignored the VMs' unregistered MAC addresses; pointing them at public resolvers fixed it.</li>
+            </ul>
+            <p class="tech">VMware · Debian · macOS · Tailscale · Ollama · SSH</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="g-defense">
+        <h3 id="g-defense">Defense</h3>
+        <div class="entries">
+          <article id="incident-analysis" data-slug="incident-analysis" data-short="Incident analysis" data-weight="2.4" data-group="defense"
             data-teaser="Forensic write-up of a simulated breach, from the first port scan to containment.">
             <h4>Incident analysis</h4>
             <p class="sum">Forensic write-up of a simulated breach at a fictional company, Cloud Services, Inc.</p>
@@ -68,7 +175,7 @@
             <p class="go"><a href="/reports/incident-analysis.pdf">Read the report (PDF)</a></p>
           </article>
 
-          <article id="risk-report" data-slug="risk-report" data-short="Risk report" data-weight="3" data-group="security"
+          <article id="risk-report" data-slug="risk-report" data-short="Risk report" data-weight="2.2" data-group="defense"
             data-teaser="Seven threats scored, six laws mapped and an 18-month plan for a health-tech company.">
             <h4>Risk management report</h4>
             <p class="sum">Risk assessment, mitigation plan and legal review for Health Network, Inc., a 600-person health-tech case study with offices in three US cities and Munich.</p>
@@ -82,26 +189,7 @@
             <p class="go"><a href="/reports/health-network-risk-report.pdf">Read the report (PDF)</a></p>
           </article>
 
-          <article id="earthshaker" data-slug="earthshaker" data-short="Earthshaker Security" data-weight="3" data-group="security"
-            data-teaser="The site for my security consultancy, with customer accounts and a free passive scan.">
-            <h4>Earthshaker Security</h4>
-            <p class="sum">The website for my security consultancy, with customer accounts and a free passive scan.</p>
-            <ul>
-              <li>Astro on Cloudflare Pages. Pages Functions and a D1 database handle accounts, scans and forms.</li>
-              <li>A signed-in customer can scan their domain: DNS, TLS certificate, security headers, certificate transparency logs and known vulnerabilities, with a PDF report.</li>
-              <li>Sign-up by emailed code, password reset and per-device sessions. Turnstile guards every form that sends mail to an address someone typed in.</li>
-              <li>Bot traps and rate limits on every form, a double opt-in newsletter, and a deploy that checks the live site after each push.</li>
-            </ul>
-            <p class="tech">Astro · Cloudflare Pages · D1 · Workers · Turnstile</p>
-            <p class="go"><a href="https://earthshakersecurity.com/">earthshakersecurity.com</a></p>
-          </article>
-        </div>
-      </section>
-
-      <section class="group" aria-labelledby="g-school">
-        <h3 id="g-school">School network</h3>
-        <div class="entries">
-          <article id="network-dashboard" data-slug="network-dashboard" data-short="Network dashboard" data-weight="2.4" data-group="school"
+          <article id="network-dashboard" data-slug="network-dashboard" data-short="Network dashboard" data-weight="2" data-group="defense"
             data-teaser="One screen for a school network of about 486 hosts, refreshed every 30 seconds.">
             <h4>School network dashboard</h4>
             <p class="sum">One screen for a school network of about 486 hosts, 26 access points and at least 12 managed switches, refreshed every 30 seconds.</p>
@@ -112,69 +200,10 @@
             </ul>
             <p class="tech">Python · asyncssh · Aruba · Active Directory</p>
           </article>
-
-          <article id="web-filter" data-slug="web-filter" data-short="Web filter" data-weight="2.4" data-group="school"
-            data-teaser="A school's content filter, run by an AI agent through the vendor's undocumented API.">
-            <h4>AI-run web filter</h4>
-            <p class="sum">A school's content filter, operated by an AI agent through the vendor's undocumented REST API.</p>
-            <ul>
-              <li>The agent handles login tokens, device registration, policy reads, and updates to signatures and URL lists.</li>
-              <li>More than 9,000 sites are blocked by policy across campus.</li>
-              <li>Version 2 replaced a 403-domain blocklist with gaming, streaming and social rules that still allow YouTube, Instagram and Spotify for class.</li>
-              <li>Blocks VPNs, proxies and tunnels (NordVPN, ExpressVPN, ProtonVPN, Surfshark, Tor, WireGuard, WARP) and leaves Tailscale open for staff.</li>
-              <li>Per-student allowlists by class period, alerts that name who hit a blocked site, a per-device kill switch, and a CIPA compliance audit.</li>
-            </ul>
-            <p class="tech">Python · Hermes Agent · REST API · CIPA</p>
-          </article>
         </div>
       </section>
 
-      <section class="group" aria-labelledby="g-lab">
-        <h3 id="g-lab">Lab and agents</h3>
-        <div class="entries">
-          <article id="home-lab" data-slug="home-lab" data-short="Home lab" data-weight="2.2" data-group="lab"
-            data-teaser="A Windows PC and a Mac mini that host my VMs, local models and agents.">
-            <h4>Home lab</h4>
-            <p class="sum">A Windows PC and a Mac mini, set up to keep running without anyone signed in.</p>
-            <ul>
-              <li>The Windows PC runs two headless Debian 13 VMs in VMware Workstation. They start at boot and I manage them over SSH.</li>
-              <li>The Mac mini serves local language models through Ollama to the other machines.</li>
-              <li>Tailscale access rules limit each tagged machine to the ports it needs.</li>
-              <li>It hosts my AI agents and a Minecraft server for campus, with nightly backups.</li>
-              <li>Campus DNS silently ignored the VMs' unregistered MAC addresses; pointing them at public resolvers fixed it.</li>
-            </ul>
-            <p class="tech">VMware · Debian · macOS · Tailscale · Ollama · SSH</p>
-          </article>
-
-          <article id="agent-fleet" data-slug="agent-fleet" data-short="Agent fleet" data-weight="2.2" data-group="lab"
-            data-teaser="Four AI agents on schedules, each with one job.">
-            <h4>Agent fleet</h4>
-            <p class="sum">Four AI agents built on Hermes Agent, each with one job, running on schedules.</p>
-            <ul>
-              <li>The lead agent does penetration-testing work from a library of 182 skills: network exploitation, red teaming, wireless, cloud and macOS.</li>
-              <li>The markets agent runs nine scheduled strategies on Alpaca, from pre-market analysis to options entries and a daily review.</li>
-              <li>The career agent finds jobs, tracks applications and writes company briefs.</li>
-              <li>The systems agent reviews the others' code and architecture through its own MCP server.</li>
-              <li>They report to a shared Discord channel and reach each other over Tailscale.</li>
-            </ul>
-            <p class="tech">Hermes Agent · MCP · Tailscale · Discord</p>
-          </article>
-
-          <article id="shortform" data-slug="shortform" data-short="ShortForm Engine" data-weight="2" data-group="lab"
-            data-teaser="Vertical short videos made start to finish on my own machines.">
-            <h4>ShortForm Engine</h4>
-            <p class="sum">Makes vertical short videos from start to finish without any paid service.</p>
-            <ul>
-              <li>Ollama writes the script and a local text-to-speech model voices it.</li>
-              <li>FFmpeg combines the voice, an animated avatar and gameplay footage into a 1080×1920 MP4.</li>
-              <li>The work is split between the Mac mini and the PC's RTX 3080.</li>
-            </ul>
-            <p class="tech">Python · Ollama · FFmpeg · text-to-speech</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="group" aria-labelledby="g-other">
+      <section class="group" aria-labelledby="g-other" data-bubbles="no">
         <h3 id="g-other">Other projects</h3>
         <div class="entries">
           <article id="trading-scanner" data-slug="trading-scanner" data-short="Trading scanner" data-weight="1.6"
@@ -224,14 +253,16 @@
       <div>
         <h2 id="about-title" class="title">About</h2>
         <p>I'm a cybersecurity student at Walla Walla University, taking C++ and data structures right now.</p>
-        <p>Most of the projects above began as a problem in front of me: a school network nobody could see into, a web filter with no public API, a lab that had to stay up while I was in class.</p>
+        <p>Most of what I work on now is offensive security, and AI agents that can do parts of it. What I care about most is whether an agent's results can be trusted, which is why mine has to prove every finding before it counts.</p>
+        <p>The school projects began as problems in front of me: a network nobody could see into, and a web filter with no public API.</p>
         <p>I also build hardware, and I play a lot of Rocket League.</p>
       </div>
       <dl>
-        <dt>Security</dt><dd>Incident response, MITRE ATT&amp;CK, Suricata, forensics, risk assessment, Linux hardening, network analysis</dd>
-        <dt>AI tools</dt><dd>Ollama, ComfyUI, Stable Diffusion, Claude Code, MCP, FFmpeg</dd>
-        <dt>Languages</dt><dd>C++, Python, JavaScript, Bash, PowerShell, SQL</dd>
-        <dt>Systems</dt><dd>Linux, macOS, Windows, VMware, Docker, Git, Raspberry Pi, Arduino, networking</dd>
+        <dt>Pentesting</dt><dd>Web application and API testing, PTES, CVSS, MITRE ATT&amp;CK, Kali Linux</dd>
+        <dt>AI</dt><dd>Multi-agent systems, Hermes Agent, MCP, Claude Code, Ollama, ComfyUI, Stable Diffusion</dd>
+        <dt>Defense</dt><dd>Incident response, Suricata, auditd, forensics, risk assessment, Linux hardening, network analysis</dd>
+        <dt>Languages</dt><dd>Python, C++, JavaScript, Bash, PowerShell, SQL</dd>
+        <dt>Systems</dt><dd>Linux, macOS, Windows, VMware, Docker, Tailscale, Git, networking, Raspberry Pi, Arduino</dd>
       </dl>
     </div>
   </section>

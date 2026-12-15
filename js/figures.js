@@ -192,7 +192,7 @@ function homeLab() {
 // Four agents on their own schedules, each reporting once to the shared channel.
 function agents() {
   const list = [
-    ['Lead', 'Penetration testing, 182 skills', 0.95, 1],
+    ['Lead', 'Penetration testing', 0.95, 1],
     ['Markets', 'Nine scheduled strategies on Alpaca', 0.6, 0],
     ['Career', 'Jobs, applications, company briefs', 1.25, 2],
     ['Systems', 'Reviews the others’ code', 1.55, 3],
@@ -364,7 +364,87 @@ function choiceEngine() {
   return svg(320, 'A branching story: from the start, choices split into scenes, and two of the paths lead to the dragon boss fight.', body);
 }
 
+// The crew in order inside the scope guard, and a finding's way through the
+// verifier: confirmed ones go on to the report, the rest go elsewhere.
+function pentestAgent() {
+  const x = k => 72 + k * 104, y = 124;
+  let body = draw('ln-ink', rr(210, 18, 140, 40, 8), 0.1, 0.5);
+  body += `<text x="280" y="43" text-anchor="middle" class="b a-in"${S(0.2, 0.4)}>Lead agent</text>`;
+  body += `<path class="ln-dim dash a-in" d="${rr(16, 90, 516, 104, 12)}"${S(0.3, 0.5)}/>`;
+  body += `<text x="32" y="182" class="small am a-in"${S(0.45, 0.4)}>Scope guard: every command is checked and logged</text>`;
+  body += `<g class="a-pop"${S(0.5)}><path class="ln-ink" d="${rr(452, 27, 44, 22, 11)}"/><circle cx="485" cy="38" r="7" class="f-am"/></g>`;
+  body += `<text x="442" y="42" text-anchor="end" class="small dim a-in"${S(0.55, 0.4)}>Kill switch</text>`;
+  body += `<path class="ln-dim dash a-in" d="M474 49V90"${S(0.6, 0.4)}/>`;
+  ['Recon', 'Scanning', 'Exploitation', 'Verifier', 'Reporting'].forEach((name, k) => {
+    const t = 0.45 + k * 0.12;
+    body += draw('ln-dim', `M280 58C280 84 ${x(k)} 82 ${x(k)} ${y - 13}`, t, 0.35);
+    body += `<circle cx="${x(k)}" cy="${y}" r="13" class="ln-ink f-bg a-pop"${S(t + 0.25)}/>`;
+    body += `<text x="${x(k)}" y="${y + 30}" text-anchor="middle" class="a-in"${S(t + 0.3, 0.35)}>${name}</text>`;
+    // Only the verifier hands work on to reporting, through its verdict.
+    if (k < 3) body += draw('ln-dim', `M${x(k) + 17} ${y}H${x(k + 1) - 19}`, 1.2 + k * 0.12, 0.2) + head(x(k + 1) - 17, y, 1.35 + k * 0.12);
+  });
+  body += `<circle cx="${x(2)}" cy="${y}" r="5" class="f-am a-pop"${S(1.65)}/>`;
+  body += `<g class="a-slide"${S(1.8, null, '--dx:-104px')}><circle cx="${x(3)}" cy="${y}" r="5" class="f-am"/></g>`;
+  body += draw('ln-dim', `M${x(3)} 166V306`, 2.1, 0.45, LINEAR);
+  const verdicts = [
+    ['Confirmed', 'on to the report', 'ln-am', 'b am'],
+    ['Unproven', 'to a person to review', 'ln-ink', 'b'],
+    ['Rejected', 'back to its finder, with a note', 'ln-dim', 'b dim'],
+  ];
+  verdicts.forEach(([name, where, ln, cls], k) => {
+    const vy = 226 + k * 40, t = 2.2 + k * 0.14;
+    body += draw('ln-dim', `M${x(3)} ${vy}H398`, t, 0.15);
+    body += `<g class="a-pop"${S(t + 0.08)}><path class="${ln} f-bg" d="${rr(398, vy - 14, 120, 28, 14)}"/>` +
+      `<text x="458" y="${vy + 5}" text-anchor="middle" class="${cls}">${name}</text></g>`;
+    body += `<text x="370" y="${vy + 5}" text-anchor="end" class="small dim a-in"${S(t + 0.12, 0.35)}>${where}</text>`;
+  });
+  body += draw('ln-am', 'M518 226H538Q546 226 546 218V132Q546 124 538 124H507', 2.75, 0.5);
+  body += `<path class="ln-am a-in" d="M510 119.5L503 124L510 128.5"${S(3.2, 0.2)}/>`;
+  body += `<circle cx="${x(4)}" cy="${y}" r="5" class="f-am a-pop"${S(3.25)}/>`;
+  return svg(336, 'A lead agent hands a test to specialists in order, recon, scanning, exploitation and a verifier, all inside a scope guard that checks and logs every command, with a kill switch over the whole crew. A finding goes to the verifier, which marks it confirmed, unproven or rejected. Confirmed findings go on to reporting, unproven ones to a person to review, and rejected ones back to the agent that found them, with a note.', body);
+}
+
+// The six checks with the severity and CWE each one reports, and the exit code a CI job reads.
+function mcpScanner() {
+  const checks = [
+    ['Secrets in tool definitions', 'critical', 'CWE-798'],
+    ['Secrets in tool replies', 'high', 'CWE-200'],
+    ['Shell commands in tools', 'high', 'CWE-78'],
+    ['File writes in tools', 'medium', 'CWE-22'],
+    ['No authentication', 'critical', 'CWE-306'],
+    ['No rate limit', 'medium', 'CWE-770'],
+  ];
+  const chip = { critical: ['ln-am', 'small b am'], high: ['ln-ink', 'small b'], medium: ['ln-dim', 'small b dim'] };
+  let body = draw('ln-ink', rr(16, 70, 124, 214, 10), 0.1, 0.6);
+  body += `<g class="a-in"${S(0.25, 0.4)}><text x="32" y="98" class="b">MCP server</text><text x="32" y="116" class="small dim">tools</text></g>`;
+  [92, 76, 98, 70, 86, 80].forEach((w, k) => {
+    body += `<rect x="32" y="${132 + k * 22}" width="${w}" height="8" rx="4" class="f-dim a-in" fill-opacity="0.4"${S(0.35 + k * 0.05, 0.3)}/>`;
+  });
+  body += `<text x="32" y="272" class="small dim a-in"${S(0.5, 0.4)}>JSON-RPC</text>`;
+  body += draw('ln-dim', 'M140 177H166', 0.6, 0.2) + head(168, 177, 0.75);
+  body += `<g class="a-in"${S(0.6, 0.4)}><text x="447" y="58" text-anchor="middle" class="small dim">severity</text>` +
+    '<text x="492" y="58" class="small dim">CWE</text></g>';
+  body += draw('ln-dim', 'M184 84V284', 0.7, 1.3, LINEAR);
+  checks.forEach(([name, severity, cwe], k) => {
+    const y = 84 + k * 40, t = 0.8 + k * 0.22, [ln, cls] = chip[severity];
+    body += `<circle cx="184" cy="${y}" r="6" class="ln-dim f-bg a-pop"${S(t)}/>`;
+    body += `<circle cx="184" cy="${y}" r="2.5" class="f-am a-pop"${S(t + 0.1)}/>`;
+    body += `<text x="200" y="${y + 5}" class="mid a-in"${S(t, 0.35)}>${name}</text>`;
+    body += `<g class="a-pop"${S(t + 0.12)}><path class="${ln}" d="${rr(414, y - 12, 66, 24, 12)}"/>` +
+      `<text x="447" y="${y + 4.5}" text-anchor="middle" class="${cls}">${severity}</text></g>`;
+    body += `<text x="492" y="${y + 4.5}" class="small dim a-in"${S(t + 0.15, 0.35)}>${cwe}</text>`;
+  });
+  body += draw('ln-dim', 'M184 290C184 322 204 338 230 338', 2.15, 0.35) + head(232, 338, 2.45);
+  body += `<text x="176" y="343" text-anchor="end" class="small dim a-in"${S(2.15, 0.35)}>any critical or high</text>`;
+  body += `<g class="a-pop"${S(2.45)}><path class="ln-am f-bg" d="${rr(236, 322, 128, 32, 8)}"/>` +
+    '<text x="300" y="343" text-anchor="middle" class="b am">exit code 1</text></g>';
+  body += `<text x="374" y="343" class="small a-in"${S(2.6, 0.35)}>the CI job fails</text>`;
+  return svg(370, 'The scanner reads an MCP server’s tools over JSON-RPC and runs six checks, each with the severity and CWE number it reports: secrets in tool definitions, critical, CWE-798; secrets in tool replies, high, CWE-200; shell commands in tools, high, CWE-78; file writes in tools, medium, CWE-22; no authentication, critical, CWE-306; no rate limit, medium, CWE-770. Any critical or high finding makes it exit with code 1, which fails a CI job.', body);
+}
+
 const FIGURES = {
+  'pentest-agent': pentestAgent,
+  'mcp-scanner': mcpScanner,
   'incident-analysis': incident,
   'risk-report': risk,
   earthshaker,

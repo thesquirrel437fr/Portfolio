@@ -247,6 +247,40 @@ test('homes only go where a bubble blown from the wand can get to', () => {
   assert.ok(w.bodies.some(b => b.hy < 380), 'some home above the text');
 });
 
+test('the first group gets the home nearest the focus, where the intro ends', () => {
+  // A phone: the text runs across the top and the bubbles are blown from below it.
+  const avg = v => v.reduce((s, x) => s + x, 0) / v.length;
+  const mid = list => ({ x: avg(list.map(b => b.hx)), y: avg(list.map(b => b.hy)) });
+  const focus = { x: 400, y: 380 };
+  const far = p => Math.hypot(p.x - focus.x, p.y - focus.y);
+  for (let seed = 1; seed <= 10; seed++) {
+    const w = createWorld({ width: 400, height: 1000, seed });
+    setBounds(w, { left: 0, top: 0, right: 400, bottom: 1000 });
+    setObstacles(w, [{ x: 0, y: 0, w: 400, h: 380 }]);
+    ['a', 'a', 'a', 'b', 'b', 'b', null, null, null, null]
+      .forEach((group, i) => addBubble(w, { id: `b${i}`, R: 34, x: 0, y: 0, group }));
+    layoutHomes(w, { x: 320, y: 900 }, focus);
+    const first = far(mid(w.bodies.slice(0, 3)));
+    const others = [mid(w.bodies.slice(3, 6)), ...w.bodies.slice(6).map(b => ({ x: b.hx, y: b.hy }))];
+    for (const o of others) {
+      assert.ok(first < far(o), `seed ${seed}: first group ${first.toFixed(0)} px from the focus, another ${far(o).toFixed(0)} px`);
+    }
+  }
+});
+
+test('a focus still gives every bubble a home when the wand is walled in', () => {
+  // The wand sits inside the text, so no space is reachable and spots fall back to random.
+  const w = createWorld({ width: 400, height: 1000, seed: 9 });
+  setBounds(w, { left: 0, top: 0, right: 400, bottom: 1000 });
+  setObstacles(w, [{ x: 0, y: 0, w: 400, h: 380 }]);
+  for (let i = 0; i < 6; i++) addBubble(w, { id: `b${i}`, R: 34, x: 0, y: 0, group: i < 3 ? 'a' : null });
+  layoutHomes(w, { x: 200, y: 100 }, { x: 400, y: 380 });
+  for (const b of w.bodies) {
+    assert.ok(Number.isFinite(b.hx) && Number.isFinite(b.hy), `${b.id} home is a number`);
+    assert.ok(b.hx - b.R >= -1 && b.hx + b.R <= 401 && b.hy + b.R <= 1001, `${b.id} home in bounds`);
+  }
+});
+
 test('a full field stays in bounds and out of the text for a minute of drifting', () => {
   const w = fullField(5);
   for (const b of w.bodies) { b.x = b.hx; b.y = b.hy; }

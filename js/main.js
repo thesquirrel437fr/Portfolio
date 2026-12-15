@@ -19,6 +19,8 @@ function readProjects() {
     weight: Number(el.dataset.weight) || 1.5,
     group: el.dataset.group || null,
     title: el.querySelector('h4').textContent.trim(),
+    // A group marked data-bubbles="no" is in the list and the dialog, but not in the field.
+    bubble: !el.closest('[data-bubbles="no"]'),
     el,
   }));
 }
@@ -55,8 +57,9 @@ async function main() {
 
   let overlay = null;
   const canDraw = Boolean(document.createElement('canvas').getContext?.('2d'));
-  const field = hero && canDraw
-    ? createField({ hero, projects, reduced, onOpen: (p, at, from) => overlay?.open(p.slug, { at, from }) })
+  const floating = projects.filter(p => p.bubble);
+  const field = hero && canDraw && floating.length
+    ? createField({ hero, projects: floating, reduced, onOpen: (p, at, from) => overlay?.open(p.slug, { at, from }) })
     : null;
   overlay = createOverlay({ dialog, projects, reduced, field });
   linkTitles(projects, overlay);
