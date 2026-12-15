@@ -131,15 +131,17 @@
           </article>
 
           <article id="shortform" data-slug="shortform" data-short="ShortForm Engine" data-weight="1.9" data-group="ai"
-            data-teaser="Vertical short videos made start to finish on my own machines.">
+            data-teaser="Finds trending stories and turns them into short videos, on my own machines.">
             <h4>ShortForm Engine</h4>
-            <p class="sum">Makes vertical short videos from start to finish without any paid service.</p>
+            <p class="sum">Finds trending stories and makes vertical short videos about them, start to finish, without any paid service.</p>
             <ul>
-              <li>Ollama writes the script and a local text-to-speech model voices it.</li>
-              <li>FFmpeg combines the voice, an animated avatar and gameplay footage into a 1080×1920 MP4.</li>
-              <li>The work is split between the Mac mini and the PC's RTX 3080.</li>
+              <li>A topic radar watches 14 sites for what's trending, with no API keys: Hacker News, GitHub, Hugging Face, YouTube, Google News and others. Posts about the same story on different sites are merged into one.</li>
+              <li>Each story is scored on how hot and fresh it is, how many sites carry it and how well it fits the channel's niche. Stories it has already covered are skipped.</li>
+              <li>The top stories are researched into numbered, sourced facts. Ollama picks the story, choosing only among the radar's own stories and facts.</li>
+              <li>It writes the script from those facts. A fact check catches numbers and names that aren't in them: the script is rewritten, and a line that still has one is cut.</li>
+              <li>A local text-to-speech model voices it, and FFmpeg combines the voice, an animated avatar and gameplay footage into a 1080×1920 MP4. The work is split between the Mac mini and the PC's RTX 3080.</li>
             </ul>
-            <p class="tech">Python · Ollama · FFmpeg · text-to-speech</p>
+            <p class="tech">Python · Ollama · SQLite · FFmpeg · text-to-speech</p>
           </article>
 
           <article id="home-lab" data-slug="home-lab" data-short="Home lab" data-weight="1.8" data-group="ai"

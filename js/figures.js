@@ -214,37 +214,105 @@ function agents() {
   return svg(356, 'Four agents, lead, markets, career and systems, each with one job, reach each other over Tailscale and report to one shared Discord channel.', body);
 }
 
-// A 1080 × 1920 frame put together from its layers.
-function shortform() {
-  const frame = rr(200, 36, 180, 320, 14);
-  let dashes = '';
-  for (let k = 0; k < 6; k++) dashes += `M290 ${166 + k * 32}v14`;
-  let wave = '';
-  for (let i = 0; i < 27; i++) {
-    const h = R3(4 + 16 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37)));
-    wave += `M${212 + i * 6} ${R3(338 - h / 2)}v${h}`;
+// Where a video's story comes from, then the video. Posts on the sites merge into
+// stories and each story is scored; one already covered is skipped, and the one
+// Ollama picks becomes numbered facts, a checked script and a 1080 × 1920 MP4.
+function shortformRadar() {
+  // Which sites carry which story, and the bar lengths, are drawn, not measured.
+  const sites = ['Hacker News', 'GitHub', 'Hugging Face', 'YouTube', 'Google News', '9 more'];
+  const stories = [ // from: indexes into sites; score: length of the bar
+    { from: [0, 1], score: 120 },
+    { from: [1, 2], score: 56, covered: true }, // covering a story cuts its score, and it is never picked
+    { from: [2, 3], score: 84 },
+    { from: [3, 4, 5], score: 172, picked: true },
+  ];
+  const siteY = k => 44 + k * 28, storyY = k => 56 + k * 42;
+  let body = `<text x="16" y="18" class="small dim a-in"${S(0.1, 0.35)}>14 sites, no API keys</text>` +
+    `<text x="212" y="18" class="small dim a-in"${S(0.55, 0.35)}>merged into stories, then scored</text>`;
+  sites.forEach((name, k) => {
+    const t = 0.12 + k * 0.04, dim = k === sites.length - 1 ? ' dim' : '';
+    body += `<text x="116" y="${siteY(k) + 5}" text-anchor="end" class="mid${dim} a-in"${S(t, 0.35)}>${name}</text>` +
+      `<circle cx="126" cy="${siteY(k)}" r="3" class="f-dim a-pop"${S(t + 0.08)}/>`;
+  });
+  stories.forEach(({ from, score, covered, picked }, k) => {
+    const y = storyY(k), t = 0.4 + k * 0.1, end = 246 + score;
+    const story = from.map(s => draw('ln-dim', `M130 ${siteY(s)}C174 ${siteY(s)} 176 ${y} 219 ${y}`, t, 0.35)).join('') +
+      `<circle cx="228" cy="${y}" r="9" class="ln-ink f-bg a-pop"${S(t + 0.3)}/>` +
+      `<rect x="246" y="${y - 4}" width="${score}" height="8" rx="4" class="f-dim a-grow" fill-opacity="0.5"${S(t + 0.42, 0.5)}/>`;
+    if (covered) {
+      body += `<g class="a-dim"${S(1.45, 0.4)}>${story}</g>` + draw('ln-ink', `M240 ${y}H${end + 6}`, 1.45, 0.3) +
+        `<g class="a-in"${S(1.55, 0.35)}><text x="${end + 14}" y="${y - 3}" class="small dim">already covered,</text>` +
+        `<text x="${end + 14}" y="${y + 13}" class="small dim">skipped</text></g>`;
+    } else body += story;
+    if (picked) {
+      body += `<rect x="246" y="${y - 4}" width="${score}" height="8" rx="4" class="f-am a-grow"${S(1.7, 0.5)}/>` +
+        `<circle cx="228" cy="${y}" r="4" class="f-am a-pop"${S(1.75)}/>`;
+    }
+  });
+  body += draw('ln-am', 'M228 192C228 232 94 220 94 253', 1.9, 0.4);
+  body += `<path class="ln-am a-in" d="M89.5 246.5L94 253L98.5 246.5"${S(2.25, 0.2)}/>`;
+  body += `<text x="174" y="238" class="small am a-in"${S(1.95, 0.35)}>Ollama picks one</text>`;
+  return body;
+}
+
+function shortformScript() {
+  let body = draw('ln-ink', rr(16, 258, 156, 150, 10), 2.15, 0.5);
+  body += `<text x="32" y="284" class="b a-in"${S(2.25, 0.35)}>Facts</text>`;
+  [74, 60, 68].forEach((w, k) => {
+    const y = 314 + k * 30, t = 2.3 + k * 0.08;
+    body += `<g class="a-pop"${S(t)}><circle cx="41" cy="${y}" r="9" class="f-ink"/>` +
+      `<text x="41" y="${y + 4}" text-anchor="middle" class="num small">${k + 1}</text></g>` +
+      `<rect x="60" y="${y - 4}" width="${w}" height="8" rx="4" class="f-dim a-grow" fill-opacity="0.5"${S(t + 0.06, 0.4)}/>`;
+  });
+  body += `<text x="94" y="430" text-anchor="middle" class="small dim a-in"${S(2.45, 0.35)}>numbered, sourced</text>`;
+  body += draw('ln-dim', 'M172 333H200', 2.5, 0.2) + head(204, 333, 2.65);
+  body += draw('ln-ink', 'M208 258H280L300 278V408H208Z', 2.55, 0.6) + draw('ln-dim', 'M280 258V278H300', 2.85, 0.2);
+  body += `<text x="222" y="284" class="b a-in"${S(2.65, 0.35)}>Script</text>`;
+  [62, 54, 64, 48, 58].forEach((w, k) => {
+    body += `<rect x="222" y="${303 + k * 20}" width="${w}" height="6" rx="3" class="f-dim a-grow" fill-opacity="0.4"${S(2.65 + k * 0.05, 0.4)}/>`;
+  });
+  // A line still holding a number or name the facts don't have, after the rewrite, is cut.
+  body += draw('ln-am', 'M216 326H282', 3, 0.25);
+  body += `<g class="a-in"${S(3.05, 0.35)}><text x="312" y="322" class="small dim">not in the facts:</text>` +
+    '<text x="312" y="338" class="small b am">cut</text></g>';
+  body += `<g class="a-in"${S(2.8, 0.35)}><text x="254" y="430" text-anchor="middle" class="small dim">written by Ollama</text>` +
+    '<text x="254" y="446" text-anchor="middle" class="small dim">from the facts</text></g>';
+  return body;
+}
+
+// A voice track: n bars from x, 6 apart, centred on y, from lo to lo + span tall.
+function waveform(x, y, n, lo, span) {
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const h = R3(lo + span * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37)));
+    d += `M${x + i * 6} ${R3(y - h / 2)}v${h}`;
   }
-  let body = `<defs><clipPath id="fig-frame"><path d="${frame}"/></clipPath></defs><g clip-path="url(#fig-frame)">`;
-  body += `<g class="a-slide"${S(0.4, null, '--dx:-190px')}>` +
-    '<path class="ln-dim" d="M200 150H380M290 150L214 356M290 150L366 356M200 176L262 150M380 182L318 150"/>' +
-    `<path class="ln-dim" d="${dashes}"/></g>`;
-  body += `<g class="a-slide"${S(1, null, '--dx:150px')}><path class="ln-ink f-bg" d="${ring(290, 262, 24)}"/>` +
-    '<path class="ln-ink f-bg" d="M248 318C252 288 328 288 332 318Z"/></g>';
-  body += `<path class="ln-am a-grow" d="${wave}"${S(1.35, 0.6, 'stroke-width:3;stroke-linecap:round')}/></g>`;
-  body += draw('ln-ink', frame, 0.1, 0.7);
-  body += `<text x="184" y="104" text-anchor="end" class="a-in"${S(0.55, 0.4)}>Gameplay footage</text>`;
-  body += draw('ln-dim', 'M188 100L236 156', 0.6, 0.3);
-  body += `<g class="a-pop"${S(0.8)}><path class="ln-ink f-bg" d="M40 226H80L96 242V300H40Z"/><path class="ln-dim" d="M80 226V242H96"/>` +
-    '<path class="ln" d="M50 254H84M50 266H86M50 278H78M50 290H82"/></g>';
-  body += `<g class="a-in"${S(0.85, 0.4)}><text x="68" y="322" text-anchor="middle" class="b">Script</text>` +
-    '<text x="68" y="340" text-anchor="middle" class="small dim">written by Ollama</text></g>';
-  body += draw('ln-dim', 'M100 264C150 270 168 338 204 338', 1, 0.4) + head(206, 338, 1.38);
-  body += `<text x="118" y="372" text-anchor="middle" class="small dim a-in"${S(1.3, 0.4)}>voiced by local text-to-speech</text>`;
-  body += `<text x="400" y="266" class="a-in"${S(1.1, 0.4)}>Animated avatar</text>`;
-  body += draw('ln-dim', 'M396 262H318', 1.1, 0.3);
-  body += `<g class="a-in"${S(1.9, 0.4)}><text x="290" y="394" text-anchor="middle" class="b">1080 × 1920 MP4</text>` +
-    '<text x="290" y="412" text-anchor="middle" class="small dim">put together by FFmpeg</text></g>';
-  return svg(420, 'A 1080 by 1920 video frame built from layers: gameplay footage, an animated avatar, and a voice track read by local text-to-speech from a script written by Ollama, put together by FFmpeg.', body);
+  return d;
+}
+
+// The voice, then the 9:16 frame put together from its layers.
+function shortformFrame() {
+  const box = rr(460, 258, 84, 150, 10);
+  const voice = waveform(314, 392, 21, 3, 11), track = waveform(469, 399, 12, 2, 7);
+  let dashes = '';
+  for (let k = 0; k < 6; k++) dashes += `M502 ${R3(318.7 + k * 14.93)}v6.5`;
+  let body = `<path class="ln-am a-grow" d="${voice}"${S(3.1, 0.5, 'stroke-width:2.5;stroke-linecap:round')}/>` + head(452, 392, 3.5);
+  body += `<text x="374" y="374" text-anchor="middle" class="small dim a-in"${S(3.1, 0.35)}>text-to-speech</text>`;
+  body += `<defs><clipPath id="fig-frame"><path d="${box}"/></clipPath></defs><g clip-path="url(#fig-frame)">` +
+    `<g class="a-slide"${S(3.3, null, '--dx:-90px')}>` +
+    '<path class="ln-dim" d="M460 311H544M502 311L466 408M502 311L538 408M460 323L489 311M544 326L515 311"/>' +
+    `<path class="ln-dim" d="${dashes}"/></g>` +
+    `<g class="a-slide"${S(3.45, null, '--dx:80px')}><path class="ln-ink f-bg" d="${ring(502, 363.5, 11)}"/>` +
+    '<path class="ln-ink f-bg" d="M482 390C484 376 520 376 522 390Z"/></g>' +
+    `<path class="ln-am a-grow" d="${track}"${S(3.6, 0.5, 'stroke-width:2;stroke-linecap:round')}/></g>`;
+  body += draw('ln-ink', box, 3.15, 0.6);
+  body += `<g class="a-in"${S(3.6, 0.4)}><text x="544" y="430" text-anchor="end" class="b">1080 × 1920 MP4</text>` +
+    '<text x="544" y="448" text-anchor="end" class="small dim">put together by FFmpeg</text></g>';
+  return body;
+}
+
+function shortform() {
+  return svg(460, 'How a video’s topic is found and the video made. Posts on 14 sites read with no API keys, among them Hacker News, GitHub, Hugging Face, YouTube and Google News, are merged into stories, and each story is scored. One already covered scores low and is skipped. Ollama picks a story and writes the script from its numbered, sourced facts, and a line with a number or name that isn’t in them is cut. Text-to-speech voices the script, and FFmpeg puts the voice, an animated avatar and gameplay footage together into a 1080 by 1920 MP4.', shortformRadar() + shortformScript() + shortformFrame());
 }
 
 // The rule a strategy has to clear before it trades real money. No results are drawn.
