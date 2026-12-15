@@ -1,5 +1,7 @@
-/* calebhowell.org. Palette from the previous version of the site; type is Archivo,
-   whose width axis (62–125%) carries most of the motion: things inflate. */
+/* calebhowell.org. Palette from the previous version of the site. Names and titles
+   are set in Tektur, whose width axis (75–100%) carries most of the motion: things
+   inflate. Reading text is Atkinson Hyperlegible Next, made so that no letter or
+   digit can be taken for another (I l 1, O 0). */
 
 :root {
   --bg: #0e0c0a;
@@ -9,7 +11,8 @@
   --amber: #f5a524;
   --amber-deep: #c97b0f;
   --rule: #2a2520;
-  --font: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font: "Atkinson Hyperlegible Next", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display: "Tektur", var(--font);
   --pad: clamp(20px, 4.5vw, 64px);
   --head: 64px;
   /* Damped springs sampled into linear(): soft settles in 0.81 s, pop overshoots
@@ -25,6 +28,8 @@ html { background: var(--bg); color: var(--ink); scroll-padding-top: calc(var(--
 /* With classic scrollbars the page keeps its gutter while a project is open; the body paints
    the page, so the root colour shows only in that gutter and can match the dialog. */
 html.dlg-open { overflow: hidden; background: var(--bg-2); }
+/* The text face has no width axis: only the --display elements can use font-stretch. The 100%
+   here is what the display elements without their own width (article h4) inherit. */
 body { margin: 0; background: var(--bg); font: 400 1.0625rem/1.55 var(--font); font-stretch: 100%; overflow-x: clip; }
 h1, h2, h3, h4, p, ul, dl { margin: 0; }
 a { color: var(--amber); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
@@ -43,7 +48,7 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding-inline: var(--pad); background: rgb(14 12 10 / 0.94); border-bottom: 1px solid var(--rule);
 }
-.top .mark { color: var(--ink); text-decoration: none; font-weight: 680; font-stretch: 112%; font-size: 1.05rem; white-space: nowrap; }
+.top .mark { color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 680; font-stretch: 100%; font-size: 1.05rem; white-space: nowrap; }
 .top nav { display: flex; gap: clamp(14px, 3vw, 34px); }
 .top nav a { color: var(--ink); text-decoration: none; padding: 12px 2px; }
 .top nav a:hover { color: var(--amber); }
@@ -57,7 +62,7 @@ button { font: inherit; color: inherit; }
 .hero-text { position: relative; z-index: 2; max-width: 34rem; pointer-events: none; }
 .hero-text > *, .readout > * { pointer-events: auto; }
 .hero h1 {
-  font-size: clamp(3.4rem, 8.6vw, 8.25rem); line-height: 0.88; font-weight: 720; font-stretch: 110%;
+  font-family: var(--display); font-size: clamp(3.4rem, 8.6vw, 8.25rem); line-height: 0.88; font-weight: 720; font-stretch: 94%;
   letter-spacing: -0.015em; margin-bottom: clamp(20px, 3.5vh, 36px); width: max-content; max-width: 100%;
 }
 .intro { font-size: clamp(1.05rem, 1.3vw, 1.2rem); max-width: 31rem; width: fit-content; }
@@ -71,7 +76,7 @@ button { font: inherit; color: inherit; }
   position: absolute; left: 0; top: 0; display: grid; place-items: center; padding: 0; margin: 0;
   min-width: min-content; /* a long single word (WallaWallaCaf) widens it rather than spilling out */
   border: 0; background: none; color: var(--ink); text-align: center; text-wrap: balance;
-  font: 620 0.95rem/1.12 var(--font); font-stretch: 88%; pointer-events: none; will-change: transform;
+  font: 620 0.95rem/1.12 var(--display); font-stretch: 92%; pointer-events: none; will-change: transform;
 }
 .bubble-label:focus { outline: none; }
 .bubble-label:focus-visible span { text-decoration: underline 2px var(--amber); text-underline-offset: 0.25em; }
@@ -85,7 +90,7 @@ button { font: inherit; color: inherit; }
 
 /* Work */
 .work, .about, .contact { border-top: 1px solid var(--rule); padding-block: clamp(72px, 12vh, 140px); }
-.title { font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 0.95; font-weight: 750; font-stretch: 125%; letter-spacing: -0.01em; }
+.title { font-family: var(--display); font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 0.95; font-weight: 750; font-stretch: 100%; letter-spacing: -0.01em; }
 .lede { margin-top: 18px; max-width: 42rem; color: var(--dim); font-size: 1.12rem; }
 .group {
   display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); gap: 0 clamp(24px, 4vw, 56px);
@@ -94,11 +99,11 @@ button { font: inherit; color: inherit; }
 .group > h3 {
   align-self: start; position: sticky; top: calc(var(--head) + 24px);
   padding-top: 16px; border-top: 1px solid var(--ink);
-  font-size: 1.35rem; line-height: 1.2; font-weight: 660; font-stretch: 112%;
+  font-family: var(--display); font-size: 1.35rem; line-height: 1.2; font-weight: 660; font-stretch: 100%;
 }
 .entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(24px, 3.5vw, 52px); }
 article { display: flex; flex-direction: column; padding-top: 16px; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--head) + 24px); }
-article h4 { font-size: 1.32rem; line-height: 1.2; font-weight: 660; }
+article h4 { font-family: var(--display); font-size: 1.32rem; line-height: 1.2; font-weight: 660; }
 article h4 .open { color: var(--ink); text-decoration: none; }
 article h4 .open:hover { color: var(--amber); text-decoration: underline; text-decoration-thickness: 2px; }
 article .sum { margin-top: 10px; }
@@ -123,7 +128,7 @@ dd { margin: 0; color: var(--dim); }
 .contact .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
 .contact-text p { margin-top: 22px; font-size: 1.12rem; }
 .contact-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; }
-.contact-links .email { flex-basis: 100%; font-size: clamp(1.35rem, 2.6vw, 2rem); font-weight: 620; font-stretch: 104%; }
+.contact-links .email { flex-basis: 100%; font-size: clamp(1.35rem, 2.6vw, 2rem); font-weight: 620; }
 /* pan-y: a finger can still scroll past; that just lets the bubble go. */
 .wand { position: relative; min-height: 340px; touch-action: pan-y; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .wand-hint { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--dim); font-size: 0.95rem; pointer-events: none; }
@@ -151,7 +156,7 @@ dd { margin: 0; color: var(--dim); }
 .dlg-close:hover { color: var(--amber); text-decoration-thickness: 2px; }
 .dlg-figure svg { display: block; width: 100%; height: auto; max-height: 72vh; overflow: visible; }
 .dlg-text { max-width: 36rem; }
-#dlg-title { font-size: clamp(2.3rem, 4.8vw, 4.2rem); line-height: 0.95; font-weight: 720; font-stretch: 112%; outline: none; }
+#dlg-title { font-family: var(--display); font-size: clamp(2.3rem, 4.8vw, 4.2rem); line-height: 0.95; font-weight: 720; font-stretch: 94%; outline: none; }
 .dlg-body .sum { margin-top: 20px; font-size: 1.15rem; }
 .dlg-body ul { margin-top: 16px; padding-left: 1.1em; color: var(--dim); }
 .dlg-body li + li { margin-top: 8px; }
@@ -215,10 +220,11 @@ dd { margin: 0; color: var(--dim); }
 @keyframes a-gone { from { opacity: 1; transform: none; } to { opacity: 0; transform: scaleY(0.2); } }
 @keyframes a-turn { from { transform: rotate(var(--r, -90deg)); } }
 
-/* Inflation: the name, and each project title as its dialog opens */
-@keyframes inflate { from { font-stretch: 62%; font-weight: 300; } to { font-stretch: 110%; font-weight: 720; } }
-@keyframes inflate-title { from { font-stretch: 62%; font-weight: 300; } to { font-stretch: 112%; font-weight: 720; } }
-.motion .hero h1 { font-stretch: 62%; font-weight: 300; }
+/* Inflation: the name, and each project title as its dialog opens. They rest at 94%
+   width so the spring's 30% overshoot peaks just inside Tektur's widest, 100%. */
+@keyframes inflate { from { font-stretch: 75%; font-weight: 400; } to { font-stretch: 94%; font-weight: 720; } }
+@keyframes inflate-title { from { font-stretch: 75%; font-weight: 400; } to { font-stretch: 94%; font-weight: 720; } }
+.motion .hero h1 { font-stretch: 75%; font-weight: 400; }
 .motion.ready .hero h1 { animation: inflate 1080ms var(--spring-pop) both; }
 .motion .project.play #dlg-title { animation: inflate-title 1080ms var(--spring-pop) 0.12s both; }
 
@@ -232,8 +238,8 @@ dd { margin: 0; color: var(--dim); }
   }
 }
 @keyframes top-solid { from { background-color: rgb(14 12 10 / 0); border-bottom-color: transparent; } }
-@keyframes mark-in { from { opacity: 0; font-stretch: 62%; } }
-@keyframes widen { from { font-stretch: 62%; font-weight: 300; } }
+@keyframes mark-in { from { opacity: 0; font-stretch: 75%; } }
+@keyframes widen { from { font-stretch: 75%; font-weight: 400; } }
 
 @media (max-width: 1023px) {
   .hero { min-height: 0; padding-bottom: calc(clamp(470px, 118vw, 660px) + 70px); }

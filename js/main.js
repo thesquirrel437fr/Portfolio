@@ -45,7 +45,7 @@ function linkTitles(projects, overlay) {
 // The name inflates once its font is in, so it never swaps fonts mid-animation.
 async function fontsIn() {
   if (!document.fonts?.load) return;
-  const faces = Promise.all([document.fonts.load('720 1em Archivo'), document.fonts.load('400 1em Archivo')]);
+  const faces = Promise.all([document.fonts.load('720 1em Tektur'), document.fonts.load('400 1em "Atkinson Hyperlegible Next"')]);
   await Promise.race([faces.catch(() => {}), wait(1600)]);
 }
 
@@ -79,6 +79,8 @@ async function main() {
   // Measure again now the name is (nearly) at its full width, then blow the bubbles in.
   field.relayout();
   field.start();
+  // A slow connection can bring a font in after the wait above; measure the names again then.
+  if (document.fonts?.status === 'loading') document.fonts.ready.then(() => field.refit());
 }
 
 main().catch(err => {

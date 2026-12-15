@@ -14,7 +14,8 @@ const OPEN_DELAY = 110;   // ms between the pop and the project opening
 const RESIZE_HOLD = 160;  // ms the size must hold still before the homes are laid out again
 const WAND_HOLD = 0.14;   // s on the wand: a bubble reaches full size at about 0.13 s
 const NARROW = 700;       // px: below this the field sits under the text, not beside it
-const LABEL_STRETCH = 88; // the labels' font-stretch in site.css (.bubble-label)
+const LABEL_STRETCH = 92; // the labels' font-stretch in site.css (.bubble-label)
+const NARROWEST = 75;     // the narrowest width of their font, Tektur (75–100%)
 
 // A project's bubble size against the biggest, from its weight (1.5 to 3).
 // Narrow screens spread the sizes less, so the smallest names still fit inside.
@@ -106,7 +107,7 @@ export function createField({ hero, projects, reduced, onOpen }) {
     // A long word (WallaWallaCaf) that would spill out of a small bubble is set
     // narrower on the font's width axis first, and smaller only if that's not enough.
     const wide = fits.map(f => ({ f, need: f.name.offsetWidth })).filter(({ f, need }) => need > f.room);
-    for (const { f, need } of wide) f.label.style.fontStretch = `${Math.max(66, (LABEL_STRETCH * f.room) / need).toFixed(0)}%`;
+    for (const { f, need } of wide) f.label.style.fontStretch = `${Math.max(NARROWEST, (LABEL_STRETCH * f.room) / need).toFixed(0)}%`;
     const still = wide.map(({ f }) => ({ f, w: f.name.offsetWidth })).filter(({ f, w }) => w > f.room);
     for (const { f, w } of still) f.label.style.fontSize = `${Math.max(10.5, (f.fs * f.room) / w).toFixed(1)}px`;
     items.forEach((it, i) => {
@@ -437,6 +438,9 @@ export function createField({ hero, projects, reduced, onOpen }) {
     },
     // Measure the text again and pick new homes (after the name has inflated).
     relayout() { layout(true); },
+    // Measure the names again, keeping the homes (a font that came in late), and
+    // place them at once: with reduced motion, or a still field, no frame would.
+    refit() { sizeLabels(); render(); },
     pause() { paused = true; },
     resume() { paused = false; wake(); },
     // Where a project's bubble is (or was, if popped) on screen, when the field is in view.
