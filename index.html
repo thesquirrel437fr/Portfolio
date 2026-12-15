@@ -360,7 +360,7 @@
 
 <footer>
   <div>© 2026 Caleb. Built with HTML, stubbornness, and one good cup of coffee.</div>
-  <div>v3.3.0 — 14 projects, orbital edition</div>
+  <div>v3.4.0 — 12 projects, orbital edition</div>
 </footer>
 
 <!-- OVERLAY -->
@@ -380,85 +380,83 @@
 // ─── PROJECT DATA ───────────────────────────────────────────────
 const PROJECTS = [
   {
-    id: "01", name: "Incident Analysis", teaser: "Forensic\nlog deep-dive",
+    id: "01", name: "Incident Analysis", teaser: "Forensic\nlog deep-dive", bg: drawForensics,
     desc: ["Reconstructed a simulated breach at \"Cloud Services, Inc.\" end-to-end: SSH brute force → privilege escalation → backup-account persistence → loopback pivot.", "Recovered 100+ files staged for exfiltration from auth.log, Suricata alerts, and auditd events.", "Mapped every step to MITRE ATT&CK; produced a phased remediation roadmap accounting for HIPAA / PCI-DSS exposure."],
     tags: ["incident response", "MITRE ATT&CK", "log analysis", "forensics"],
-    link: "https://github.com/thesquirrel437fr/Portfolio/blob/main/reports/incident-analysis.pdf", linkLabel: "read report", size: 110, speed: 0.00032,
+    link: "/reports/incident-analysis.pdf", linkLabel: "read report", size: 110, speed: 0.00032,
   },
   {
-    id: "02", name: "Agent Fleet", teaser: "Autonomous multi-agent\norchestration",
+    id: "02", name: "Risk Management Report", teaser: "HIPAA · GDPR · NIS2\nrisk program", bg: drawRiskMatrix,
+    desc: ["Built a full risk program for \"Health Network, Inc.\", a case-study health-tech company: 600+ staff, three internet-facing products, offices in the US and Munich.",
+      "Ranked seven threats on the NIST SP 800-30 likelihood × impact scale; costed countermeasures with annualized loss expectancy: WAF, segmentation, MFA, privileged access management, tested failover (~$545K setup, ~$630K/yr).",
+      "Mapped legal exposure across HIPAA/HITECH, PCI DSS, state breach laws, GDPR, and Germany's NIS2, where one incident can start 24-hour, 72-hour, and 60-day notification clocks at once.",
+      "Wrote a four-question ethics test (necessity, proportionality, transparency, accountability) and an 18-month roadmap to HITRUST r2 certification."],
+    tags: ["risk management", "NIST 800-30", "HIPAA", "GDPR", "NIS2", "PCI DSS", "compliance"],
+    link: "/reports/health-network-risk-report.pdf", linkLabel: "read report", size: 108, speed: 0.00036,
+  },
+  {
+    id: "03", name: "Earthshaker Security", teaser: "Security consultancy\nsite · free scans", bg: drawEarthshaker,
+    desc: ["My security consultancy's site: Astro on Cloudflare Pages, with Pages Functions and a D1 database behind it.",
+      "Free passive scan from a customer dashboard: DNS, TLS certificates, security headers, certificate-transparency logs, and known-vulnerability lookups, run by our own custom tooling framework, with a downloadable PDF report.",
+      "Customer accounts: sign-up by emailed code, password reset, long-lived sessions with device management, Turnstile on every form that emails a stranger.",
+      "Hardened forms: bot traps, per-visitor and global rate limits sized to the mail plan, double opt-in newsletter. CI builds, deploys, checks the live site, and sends the newsletter."],
+    tags: ["Astro", "Cloudflare Pages", "D1", "Workers", "auth", "rate limiting", "security scanning"],
+    link: "https://earthshakersecurity.com/", linkLabel: "visit site", size: 106, speed: 0.0004,
+  },
+  {
+    id: "04", name: "Agent Fleet", teaser: "Autonomous multi-agent\norchestration", bg: drawLLM,
     desc: ["Fleet lead runs 182-skill pentesting operations — network exploitation, red team, wireless, cloud, macOS.", "Markets agent executes 9 cron-scheduled strategies on live Alpaca: pre-market analysis, options entry/exit, mean-reversion, daily post-mortems.", "Career agent runs the full job pipeline — discovery, application tracking, dossiers, battle-ready briefs.", "Systems agent is the fleet builder — every other agent delegates code review and architecture through his MCP tool server.", "All cron-scheduled, coordinated through a Discord War Room + Tailscale mesh, orchestrated via Hermes Agent."],
     tags: ["Hermes", "MCP", "pentesting", "trading", "career ops", "code review", "Tailscale", "orchestration"],
     link: "#", linkLabel: "details", size: 102, speed: 0.00048,
   },
   {
-    id: "03", name: "Choice Engine", teaser: "C++ branching\nadventure game",
+    id: "05", name: "Choice Engine", teaser: "C++ branching\nadventure game", bg: drawGame,
     desc: ["A Stanley Parable–inspired choose-your-own-adventure in C++ with raylib.", "Animated sprites, branching narrative scenes, a dragon boss fight, scrolling credits.", "Group project, three-person team."],
     tags: ["C++", "raylib", "OOP", "game design"],
     link: "#", linkLabel: "view repo", size: 96, speed: 0.00028,
   },
   {
-    id: "04", name: "Home Lab", teaser: "Multi-OS\nsecurity testing",
-    desc: ["Multi-OS security lab for controlled attack/defense experiments.", "macOS VMs on a Windows 11 hypervisor; hardened Raspberry Pi services running isolated workloads.", "Segmented network for traffic analysis and exploit testing without collateral damage."],
-    tags: ["VMware", "Linux", "macOS", "Raspberry Pi", "security lab"],
+    id: "06", name: "Home Lab", teaser: "Multi-OS\nalways-on lab", bg: drawHomeLab,
+    desc: ["Always-on lab across three machines, joined on a Tailscale mesh whose access grants limit tagged devices to only the ports they need.",
+      "A Windows 11 / RTX 3080 host runs headless Debian 13 VMs in VMware Workstation that start at boot, with no sign-in needed, and are managed over SSH.",
+      "An M4 Mac mini serves local LLMs through Ollama to the rest of the tailnet.",
+      "Runs the four-agent Hermes fleet, a campus Minecraft server with nightly backups, and the test bench for my network and scanning tools.",
+      "Real-world debugging along the way, e.g. campus DNS silently ignoring unregistered VM MACs, fixed by pinning public resolvers."],
+    tags: ["VMware", "Debian", "macOS", "Windows", "Tailscale", "Ollama", "SSH"],
     link: "#", linkLabel: "details", size: 98, speed: 0.00042,
   },
   {
-    id: "05", name: "Wall-Drawing Robot", teaser: "Arduino plotter\nvertical surfaces",
-    desc: ["Arduino-driven vertical plotter that reproduces any digital image on walls.", "Custom gantry, stepper motors, belt-driven carriage, G-code interpreter.", "Fed from processed raster data — draws at scale where printers can’t reach."],
-    tags: ["Arduino", "stepper motors", "G-code", "image processing"],
-    link: "#", linkLabel: "details", size: 94, speed: 0.00036,
-  },
-  {
-    id: "06", name: "Rubik's Cube Solver", teaser: "CV + servo\nautomated solving",
+    id: "07", name: "Rubik's Cube Solver", teaser: "CV + servo\nautomated solving", bg: drawRubik,
     desc: ["Computer vision reads each face via webcam; servo-driven grippers execute the turns.", "Kociemba's two-phase algorithm for near-optimal solutions.", "Full solve in under 90 seconds."],
     tags: ["computer vision", "servos", "algorithms", "Python", "Arduino"],
     link: "#", linkLabel: "details", size: 100, speed: 0.00034,
   },
   {
-    id: "07", name: "Bionic Claws", teaser: "Wolverine-style\nmechanical actuation",
-    desc: ["Retractable claw rig with spring-loaded actuation triggered by wrist flexion.", "3D-printed housing, adjustable tension, sliding rail bearings.", "Locking mechanism holds both extended and retracted positions cleanly."],
-    tags: ["mechanical design", "3D printing", "actuation", "prototyping"],
-    link: "#", linkLabel: "details", size: 90, speed: 0.0005,
-  },
-  {
-    id: "08", name: "Custom RC Car", teaser: "Component-built\nfrom scratch",
-    desc: ["Built from individual components: chassis, ESCs, brushless motor, LiPo, differential, 2.4 GHz receiver.", "Custom wiring harness with XT60 connectors and thermal management for sustained runs."],
-    tags: ["RC", "electronics", "soldering", "LiPo", "assembly"],
-    link: "#", linkLabel: "details", size: 88, speed: 0.00044,
-  },
-  {
-    id: "09", name: "ShortForm Engine", teaser: "$0 short-form\nvideo pipeline",
+    id: "08", name: "ShortForm Engine", teaser: "$0 short-form\nvideo pipeline", bg: drawShortForm,
     desc: ["Self-hosted, zero-cost short-form video pipeline.", "Ollama writes scripts; Fish-Speech clones voices with a custom throat-rasp DSP chain.", "Animated avatar + word-synced captions over looping gameplay, composed by FFmpeg into 1080×1920 MP4.", "Split-host across Mac mini + Windows/RTX 3080."],
     tags: ["Ollama", "Fish-Speech", "FFmpeg", "Python", "voice cloning", "local AI"],
     link: "https://github.com/thesquirrel437fr/shortform-engine", linkLabel: "view repo", size: 108, speed: 0.0003,
   },
   {
-    id: "10", name: "Trading Scanner", teaser: "Paper trading\nresearch system",
+    id: "09", name: "Trading Scanner", teaser: "Paper trading\nresearch system", bg: drawTrading,
     desc: ["Systematic paper-trading research engine on the Alpaca API.", "VWAP mean-reversion and options put-credit-spread strategies, vectorized backtesting, FIFO-reconciled P&L.", "Locked promotion bar — profit factor ≥ 1.3 and ≥ 100 closed trades — before any real capital."],
     tags: ["Python", "Alpaca API", "backtesting", "options", "quant"],
     link: "https://github.com/thesquirrel437fr/trading-scanner", linkLabel: "view repo", size: 104, speed: 0.00038,
   },
   {
-    id: "11", name: "DormNet Monitor", teaser: "Windows hotspot\nclient tracking",
-    desc: ["Lists every device on a Windows Mobile Hotspot: name, IP, MAC, online status.", "Flags whether each MAC is real hardware or OS-randomized.", "Reads the ARP neighbor table, enriches via reverse DNS + NetBIOS, live-watch mode with JSON export."],
-    tags: ["PowerShell", "networking", "ARP", "Windows", "sysadmin"],
-    link: "https://github.com/thesquirrel437fr/dormnet-monitor", linkLabel: "view repo", size: 86, speed: 0.00046,
-  },
-  {
-    id: "12", name: "School Network Ops", teaser: "486 hosts\n26 APs · live map",
+    id: "10", name: "School Network Ops", teaser: "486 hosts\n26 APs · live map", bg: drawNetOps,
     desc: ["Single-pane dashboard watching ~486 hosts, 26 APs, and 12+ managed switches on a 30-second self-refresh.", "Profiled every switch over SSH — asyncssh with legacy diffie-hellman-group14 + ssh-rsa, since modern paramiko won’t talk to this gear.", "MAC-to-user identity chain: DHCP lease → auth session → AD event log → NetBIOS → Aruba client list.", "Student watchlist survives ChromeOS MAC randomization; VPN-suspect detection, top-talker rankings, per-device kill toggles."],
     tags: ["Python", "asyncssh", "SSH", "networking", "identity tracking", "dashboards", "Aruba", "sysadmin"],
     link: "#", linkLabel: "details", size: 104, speed: 0.0004,
   },
   {
-    id: "13", name: "AI Filter Engine", teaser: "9,000+ sites\nagent-controlled",
+    id: "11", name: "AI Filter Engine", teaser: "9,000+ sites\nagent-controlled", bg: drawNetFilter,
     desc: ["An AI agent (Hermes) drives the entire content filter — it reverse-engineered the vendor’s undocumented REST API and manages auth/token lifecycle, device registration, policy reads, and signature + URL-pool updates.", "9,000+ sites blocked and enforced by policy (not just logged), organized into URL pools across the whole campus.", "Killswitch V1 → V2: rebuilt from 403+ domains / 17 signature classes into a gaming–streaming–social model that carves out YouTube, Instagram, and Spotify so classes stay functional.", "VPN-proof filtering: multi-subagent research to block the full VPN / proxy / tunnel surface — NordVPN, ExpressVPN, ProtonVPN, Surfshark, Tor, WireGuard, WARP — while keeping Tailscale open for staff.", "Per-student, per-class-period default-deny whitelisting, MAC mapped to student via DHCP + Linewize.", "Blocked-site alerting with identity resolution, per-device killswitch, and a CIPA compliance audit with AI-tool allow/deny tuning."],
     tags: ["Python", "AI agents", "Hermes", "content filtering", "VPN blocking", "CIPA", "network security"],
     link: "#", linkLabel: "details", size: 108, speed: 0.00034,
   },
   {
-    id: "14", name: "WallaWallaCaf", teaser: "Live campus dining\nratings · Plan B",
+    id: "12", name: "WallaWallaCaf", teaser: "Live campus dining\nratings · Plan B", bg: drawWallacaf,
     desc: ["Fan-made parody web app answering one question: should you eat at the caf today?",
       "Live daily scores and dish-by-dish 'evidence' ratings, plus a drag-to-vote student scoreboard with verdicts and roasts.",
       "'Plan B' mode pulls real shelf prices from the local Walmart to build DIY meal kits and do the per-meal math.",
@@ -605,13 +603,7 @@ function openProject(i) {
   overlayBg.style.cssText = '';
 
   // Unique background per project
-  const bgFns = [
-    drawForensics, drawLLM, drawGame,
-    drawHomeLab, drawPlotter, drawRubik,
-    drawClaws, drawRCCar, drawShortForm, drawTrading,
-    drawDormnet, drawNetOps, drawNetFilter, drawWallacaf
-  ];
-  bgFns[i](overlayBg);
+  p.bg(overlayBg);
 
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -800,8 +792,8 @@ function drawHomeLab(container) {
   const TERMS = [
     { x: 0.08, y: 0.12, w: 0.38, h: 0.35, lines: ['root@kali:~# nmap -sV 10.0.0.0/24','Starting Nmap 7.94 ...','80/tcp  open  http   Apache','443/tcp open  ssl    nginx','22/tcp  open  ssh    OpenSSH','Nmap done: 3 hosts up'], color: 'rgba(0,220,60,0.55)' },
     { x: 0.55, y: 0.08, w: 0.38, h: 0.35, lines: ['[SURICATA] alert tcp any -> $HOME','[SURICATA] ET SCAN NMAP','[SURICATA] SSH Brute Force','[auditd] SYSCALL execve /bin/bash','[auditd] uid=0 gid=0'], color: 'rgba(255,180,60,0.45)' },
-    { x: 0.08, y: 0.58, w: 0.38, h: 0.35, lines: ['[VM: macOS-Sequoia] RUNNING','[VM: Ubuntu-Server] RUNNING','[VM: Windows-11-Analysis] STOPPED','[VM: Kali-Purple] RUNNING','CPU: 72%  RAM: 14.2/32GB'], color: 'rgba(100,180,255,0.45)' },
-    { x: 0.55, y: 0.50, w: 0.38, h: 0.42, lines: ['rpi-cluster-01 : ONLINE','rpi-pihole     : ONLINE','rpi-jellyfin   : MAINTENANCE','rpi-camera     : ONLINE','rpi-vpn-gw     : ONLINE','[NET SEGMENT] 192.168.137.0/24'], color: 'rgba(180,100,255,0.45)' },
+    { x: 0.08, y: 0.58, w: 0.38, h: 0.35, lines: ['$ vmrun list','[VM: poseidon  · debian 13] RUNNING','[VM: jp-morgan · debian 13] RUNNING','autostart: at boot · headless','GPU: RTX 3080  ·  host: win11'], color: 'rgba(100,180,255,0.45)' },
+    { x: 0.55, y: 0.50, w: 0.38, h: 0.42, lines: ['$ tailscale status','firestorm  windows  ONLINE','frmayte    macOS    ollama :11434','poseidon   linux    ONLINE','jp-morgan  linux    ONLINE','[GRANTS] tagged hosts: listed ports only'], color: 'rgba(180,100,255,0.45)' },
   ];
   function frame() {
     cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
@@ -824,53 +816,6 @@ function drawHomeLab(container) {
       c.beginPath(); c.arc(lx,ly,3,0,Math.PI*2);
       c.fillStyle=Math.sin(t*0.05+i)*0.5>0?'rgba(0,255,60,0.7)':'rgba(0,255,60,0.15)'; c.fill();
     }
-    t++;
-    activeBgRaf = requestAnimationFrame(frame);
-  }
-  activeBgRaf = requestAnimationFrame(frame);
-}
-
-// ─── BG 05: PLOTTER — grid + mechanical drawing arm ───────────────
-function drawPlotter(container) {
-  container.style.background = '#040210';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  let t = 0, path = [];
-  function frame() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    const W = cv.width, H = cv.height;
-    c.fillStyle = 'rgba(4,2,16,0.4)'; c.fillRect(0,0,W,H);
-    // Grid
-    c.strokeStyle = 'rgba(60,40,120,0.10)'; c.lineWidth = 1;
-    const gs = 40;
-    for(let x=0;x<W;x+=gs){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
-    for(let y=0;y<H;y+=gs){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
-    // Lissajous plotter path
-    if(t%3===0 && path.length<300){
-      const px = 0.1+0.8*((Math.sin(t*0.013)+1)/2);
-      const py = 0.1+0.8*((Math.cos(t*0.019+1.5)+1)/2);
-      path.push({x:px*W, y:py*H});
-      if(path.length>300)path.shift();
-    }
-    // Draw path
-    if(path.length>1){
-      c.beginPath(); c.moveTo(path[0].x,path[0].y);
-      for(let i=1;i<path.length;i++)c.lineTo(path[i].x,path[i].y);
-      c.strokeStyle='rgba(245,165,36,0.5)'; c.lineWidth=2; c.stroke();
-    }
-    // Pen head
-    if(path.length){
-      const p=path[path.length-1];
-      c.beginPath(); c.arc(p.x,p.y,6,0,Math.PI*2);
-      c.fillStyle='rgba(245,165,36,0.85)'; c.fill();
-      c.beginPath(); c.arc(p.x,p.y,12,0,Math.PI*2);
-      c.strokeStyle='rgba(245,165,36,0.25)'; c.lineWidth=1; c.stroke();
-    }
-    // Crosshair at center
-    c.strokeStyle='rgba(100,60,180,0.3)'; c.lineWidth=1;
-    c.beginPath();c.moveTo(W/2-15,H/2);c.lineTo(W/2+15,H/2);c.stroke();
-    c.beginPath();c.moveTo(W/2,H/2-15);c.lineTo(W/2,H/2+15);c.stroke();
-    c.beginPath();c.arc(W/2,H/2,20,0,Math.PI*2);c.stroke();
     t++;
     activeBgRaf = requestAnimationFrame(frame);
   }
@@ -910,100 +855,6 @@ function drawRubik(container) {
     activeBgRaf=requestAnimationFrame(frame);
   }
   activeBgRaf=requestAnimationFrame(frame);
-}
-
-// ─── BG 07: CLAWS — sharp angular metal lines ─────────────────────
-function drawClaws(container) {
-  container.style.background = '#060505';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  let t = 0;
-  function frame() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    const W = cv.width, H = cv.height;
-    c.fillStyle = 'rgba(6,5,5,0.6)'; c.fillRect(0,0,W,H);
-    // Three claw sets
-    const claws = [
-      { baseX: 0.15, baseY: 0.25, len: 0.35, angle: -0.3, shift: 0 },
-      { baseX: 0.5, baseY: 0.2, len: 0.4, angle: -0.15, shift: 0.4 },
-      { baseX: 0.85, baseY: 0.25, len: 0.35, angle: 0.0, shift: 0.8 },
-    ];
-    claws.forEach(cl => {
-      const extend = Math.sin(t*0.03 + cl.shift) * 0.5 + 0.5;
-      const bx = cl.baseX * W, by = cl.baseY * H;
-      const ex = bx + Math.cos(cl.angle) * cl.len * W;
-      const ey = by + Math.sin(cl.angle) * cl.len * H - extend * 60;
-      // Blade
-      c.beginPath(); c.moveTo(bx, by);
-      c.lineTo(ex - 12, ey);
-      c.lineTo(ex, ey - 5);
-      c.strokeStyle = 'rgba(200,190,180,0.6)'; c.lineWidth = 2.5; c.stroke();
-      // Edge highlight
-      c.beginPath(); c.moveTo(bx, by);
-      c.lineTo(ex, ey - 5);
-      c.strokeStyle = 'rgba(255,240,220,0.35)'; c.lineWidth = 1; c.stroke();
-      // Tip spark
-      c.beginPath(); c.arc(ex, ey-5, 3+extend*4, 0, Math.PI*2);
-      c.fillStyle = `rgba(255,220,180,${0.3+extend*0.5})`; c.fill();
-    });
-    // Metallic sheen
-    const sheen = c.createLinearGradient(0,0,W*0.7,0);
-    sheen.addColorStop(0,'rgba(255,255,255,0.02)');
-    sheen.addColorStop(0.3,'rgba(255,255,255,0.06)');
-    sheen.addColorStop(1,'rgba(0,0,0,0.3)');
-    c.fillStyle=sheen; c.fillRect(0,0,W,H);
-    t++;
-    activeBgRaf = requestAnimationFrame(frame);
-  }
-  activeBgRaf = requestAnimationFrame(frame);
-}
-
-// ─── BG 08: RC CAR — speed lines + racing circuit ────────────────
-function drawRCCar(container) {
-  container.style.background = '#030508';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  const particles = Array.from({length:40}, () => ({
-    x: Math.random(), y: Math.random(),
-    vx: -0.002-Math.random()*0.006, vy: 0,
-    len: 20+Math.random()*80, alpha: 0.15+Math.random()*0.3,
-  }));
-  let roadY = 0;
-  function frame() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    const W = cv.width, H = cv.height;
-    c.fillStyle = 'rgba(3,5,8,0.25)'; c.fillRect(0,0,W,H);
-    // Scrolling road dashes
-    roadY = (roadY + 2.5) % 60;
-    c.strokeStyle = 'rgba(255,255,255,0.12)'; c.lineWidth = 3;
-    c.setLineDash([40, 20]);
-    for(let y=-60+roadY; y<H+60; y+=60){
-      c.beginPath(); c.moveTo(0,y+H*0.35); c.lineTo(W,y+H*0.35); c.stroke();
-      c.beginPath(); c.moveTo(0,y+H*0.65); c.lineTo(W,y+H*0.65); c.stroke();
-    }
-    c.setLineDash([]);
-    // Speed particles
-    particles.forEach(p => {
-      p.x += p.vx;
-      if(p.x < -0.05) { p.x = 1.05; p.y = Math.random(); }
-      c.beginPath(); c.moveTo(p.x*W, p.y*H);
-      c.lineTo((p.x+0.04)*W, p.y*H);
-      c.strokeStyle = `rgba(245,165,36,${p.alpha})`; c.lineWidth = 1.5; c.stroke();
-    });
-    // Car silhouette
-    const cx = W*0.25, cy = H*0.5;
-    c.fillStyle = 'rgba(245,165,36,0.06)'; c.fillRect(cx-40,cy-18,80,36);
-    c.strokeStyle = 'rgba(245,165,36,0.25)'; c.lineWidth=1; c.strokeRect(cx-40,cy-18,80,36);
-    c.fillStyle = 'rgba(245,165,36,0.15)'; c.fillRect(cx-30,cy-28,30,10);
-    // Wheels
-    [cx-24, cx+24].forEach(wx => {
-      c.beginPath(); c.arc(wx, cy+22, 8, 0, Math.PI*2);
-      c.strokeStyle = 'rgba(245,165,36,0.3)'; c.lineWidth=1.5; c.stroke();
-      c.beginPath(); c.arc(wx, cy-22, 8, 0, Math.PI*2); c.stroke();
-    });
-    activeBgRaf = requestAnimationFrame(frame);
-  }
-  activeBgRaf = requestAnimationFrame(frame);
 }
 
 // ─── BG 09: SHORTFORM — film strip + video editing timeline ───────
@@ -1118,74 +969,6 @@ function drawTrading(container) {
   }
   activeBgRaf=requestAnimationFrame(frame);
 }
-
-// ─── BG 11: DORMNET — network topology + ARP table ───────────────
-function drawDormnet(container) {
-  container.style.background = '#020810';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  const nodes = Array.from({length:12}, () => ({
-    x: 0.1+Math.random()*0.8, y: 0.1+Math.random()*0.8,
-    vx: (Math.random()-0.5)*0.00015, vy: (Math.random()-0.5)*0.00015,
-    r: 3+Math.random()*4, label: ['iPhone','Mac','RPi','Android','Laptop','iPad','Pixel','Surface','Ubuntu','Kali','Printer','TV'][Math.floor(Math.random()*12)],
-    ip: `192.168.137.${Math.floor(Math.random()*200)+10}`,
-    mac: ['52-E9-A3-D1-18-B1','0E-C1-10-24-7C-70','AA-BB-CC-DD-EE-FF','1A-2B-3C-4D-5E-6F'][Math.floor(Math.random()*4)],
-    online: Math.random()>0.3,
-  }));
-  let t = 0;
-  function frame() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    const W = cv.width, H = cv.height;
-    c.fillStyle = 'rgba(2,8,16,0.45)'; c.fillRect(0,0,W,H);
-    // Grid
-    c.strokeStyle = 'rgba(0,180,220,0.05)'; c.lineWidth = 1;
-    for(let x=0;x<W;x+=60){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
-    for(let y=0;y<H;y+=60){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
-    // Central hub
-    const cx=W/2, cy=H/2;
-    c.beginPath();c.arc(cx,cy,14,0,Math.PI*2);
-    c.fillStyle='rgba(0,180,220,0.2)';c.fill();
-    c.strokeStyle='rgba(0,180,220,0.5)';c.lineWidth=2;c.stroke();
-    c.font='9px "JetBrains Mono",monospace';c.fillStyle='rgba(0,180,220,0.6)';
-    c.fillText('HOTSPOT',cx-24,cy+24);
-    // Nodes + connections
-    nodes.forEach(n => {
-      n.x=Math.max(0.05,Math.min(0.95,n.x+n.vx));
-      n.y=Math.max(0.05,Math.min(0.95,n.y+n.vy));
-      const nx=n.x*W, ny=n.y*H;
-      // Connection line to hub
-      const alpha=0.08+0.04*Math.sin(t*0.02+parseInt(n.ip.split('.')[3]));
-      c.beginPath();c.moveTo(cx,cy);c.lineTo(nx,ny);
-      c.strokeStyle=`rgba(0,180,220,${alpha})`;c.lineWidth=0.8;c.stroke();
-      // Data packet travelling
-      const progress=(t*0.008+parseInt(n.ip.split('.')[3])*0.3)%1;
-      const px=cx+(nx-cx)*progress, py=cy+(ny-cy)*progress;
-      if(progress<0.96){
-        c.beginPath();c.arc(px,py,2,0,Math.PI*2);
-        c.fillStyle=n.online?'rgba(0,255,180,0.7)':'rgba(255,80,80,0.4)';c.fill();
-      }
-      // Node
-      c.beginPath();c.arc(nx,ny,n.r,0,Math.PI*2);
-      c.fillStyle=n.online?'rgba(0,180,220,0.3)':'rgba(100,100,100,0.2)';c.fill();
-      c.strokeStyle=n.online?'rgba(0,220,255,0.6)':'rgba(100,100,100,0.3)';c.lineWidth=1.5;c.stroke();
-      // Label
-      c.font='8px "JetBrains Mono",monospace';
-      c.fillStyle=n.online?'rgba(0,220,255,0.5)':'rgba(150,150,150,0.3)';
-      c.fillText(n.label,nx+8,ny-8);
-      c.fillText(n.ip,nx+8,ny+3);
-    });
-    // Scan sweep line
-    const sweep=(t*1.5)%360;
-    c.beginPath();c.moveTo(cx,cy);
-    const sr=(sweep*Math.PI/180);
-    c.lineTo(cx+Math.cos(sr)*200,cy+Math.sin(sr)*200);
-    c.strokeStyle='rgba(0,255,180,0.15)';c.lineWidth=20;c.stroke();
-    t++;
-    activeBgRaf=requestAnimationFrame(frame);
-  }
-  activeBgRaf=requestAnimationFrame(frame);
-}
-
 
 // ─── BG 12: NETOPS — live network monitor / switch port dashboard ───
 function drawNetOps(container) {
@@ -1372,6 +1155,107 @@ function drawWallacaf(container) {
       c.font = '11px "JetBrains Mono",monospace';
       c.fillStyle = v.good ? 'rgba(0,255,170,0.85)' : 'rgba(255,80,80,0.85)';
       c.fillText((v.good ? '▲ ' : '▽ ') + v.dish + '  ' + v.score + '/10', rx, ry);
+    });
+    t++;
+    activeBgRaf = requestAnimationFrame(frame);
+  }
+  activeBgRaf = requestAnimationFrame(frame);
+}
+
+
+// ─── BG: RISK MATRIX — 5×5 likelihood × impact heat map ───
+function drawRiskMatrix(container) {
+  container.style.background = '#06090d';
+  const cv = makeCanvas(container);
+  const c = cv.getContext('2d');
+  // The seven threats from the report: [label, likelihood, impact]
+  const THREATS = [
+    ['internet attacks', 4, 5], ['outages', 4, 4], ['vendor compromise', 3, 5],
+    ['insider threats', 3, 4], ['lost devices', 4, 3], ['regulatory change', 3, 3],
+    ['removed hardware', 2, 4],
+  ];
+  const CLOCKS = ['NIS2 → BSI  24h', 'GDPR → DPA  72h', 'HITECH → customers  60d'];
+  let t = 0;
+  function frame() {
+    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
+    const W = cv.width, H = cv.height;
+    c.fillStyle = '#06090d'; c.fillRect(0, 0, W, H);
+    c.font = '11px "JetBrains Mono",monospace';
+    c.fillStyle = 'rgba(80,190,210,0.75)';
+    c.fillText('RISK REGISTER  ·  LIKELIHOOD × IMPACT  ·  NIST SP 800-30', 20, 28);
+    const size = Math.min(W * 0.55, H * 0.7);
+    const cell = size / 5;
+    const ox = W * 0.62 - size / 2, oy = H * 0.52 - size / 2;
+    for (let l = 1; l <= 5; l++) {
+      for (let im = 1; im <= 5; im++) {
+        const score = l * im;
+        const x = ox + (im - 1) * cell, y = oy + (5 - l) * cell;
+        const hot = score / 25;
+        c.fillStyle = `rgba(${Math.round(40 + 215 * hot)},${Math.round(150 - 90 * hot)},${Math.round(170 - 140 * hot)},${0.08 + 0.22 * hot})`;
+        c.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+      }
+    }
+    c.fillStyle = 'rgba(80,190,210,0.45)';
+    c.fillText('impact →', ox + size - 64, oy + size + 18);
+    c.save(); c.translate(ox - 10, oy + size); c.rotate(-Math.PI / 2);
+    c.fillText('likelihood →', 0, 0); c.restore();
+    THREATS.forEach(([label, l, im], k) => {
+      const x = ox + (im - 0.5) * cell + ((k % 2) ? 10 : -10);
+      const y = oy + (5 - l + 0.5) * cell + ((k % 3) - 1) * 10;
+      const pulse = 0.5 + 0.5 * Math.sin(t * 0.04 + k);
+      c.beginPath(); c.arc(x, y, 4 + pulse * 3, 0, Math.PI * 2);
+      c.fillStyle = l * im >= 15 ? 'rgba(255,90,70,0.85)' : 'rgba(245,165,36,0.8)'; c.fill();
+      c.font = '9px "JetBrains Mono",monospace';
+      c.fillStyle = 'rgba(230,230,230,0.55)';
+      c.fillText(`${label} ${l * im}`, x + 9, y + 3);
+    });
+    c.font = '10px "JetBrains Mono",monospace';
+    CLOCKS.forEach((txt, k) => {
+      const on = Math.floor(t / 40) % CLOCKS.length === k;
+      c.fillStyle = on ? 'rgba(255,90,70,0.85)' : 'rgba(80,190,210,0.35)';
+      c.fillText(txt, 20, H - 70 + k * 18);
+    });
+    t++;
+    activeBgRaf = requestAnimationFrame(frame);
+  }
+  activeBgRaf = requestAnimationFrame(frame);
+}
+
+
+// ─── BG: EARTHSHAKER — seismograph + passive scan checklist ───
+function drawEarthshaker(container) {
+  container.style.background = '#05070c';
+  const cv = makeCanvas(container);
+  const c = cv.getContext('2d');
+  const CHECKS = ['DNS records', 'TLS certificate', 'security headers', 'CT logs', 'known vulns', 'PDF report'];
+  let t = 0;
+  function frame() {
+    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
+    const W = cv.width, H = cv.height;
+    c.fillStyle = 'rgba(5,7,12,0.5)'; c.fillRect(0, 0, W, H);
+    c.font = '11px "JetBrains Mono",monospace';
+    c.fillStyle = 'rgba(120,170,255,0.75)';
+    c.fillText('EARTHSHAKER SECURITY  ·  FREE PASSIVE SCAN', 20, 28);
+    // Seismograph traces
+    for (let k = 0; k < 3; k++) {
+      const base = H * (0.3 + k * 0.17);
+      c.beginPath();
+      for (let x = 0; x <= W; x += 3) {
+        const quake = Math.exp(-Math.pow(((x + t * 2.2) % (W * 1.3)) - W * 0.6, 2) / 2400);
+        const y = base + Math.sin(x * 0.09 + t * 0.2 + k) * (2 + 26 * quake) + Math.sin(x * 0.31 + k) * 1.5;
+        x === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+      }
+      c.strokeStyle = k === 1 ? 'rgba(245,165,36,0.55)' : 'rgba(120,170,255,0.3)';
+      c.lineWidth = 1.4; c.stroke();
+    }
+    // Checklist ticking through
+    const step = Math.floor(t / 45) % (CHECKS.length + 3);
+    c.font = '11px "JetBrains Mono",monospace';
+    CHECKS.forEach((name, k) => {
+      const y = H * 0.82 - (CHECKS.length - 1 - k) * 18;
+      const done = k < step, running = k === step;
+      c.fillStyle = done ? 'rgba(0,230,160,0.85)' : running ? 'rgba(245,165,36,0.9)' : 'rgba(120,140,170,0.35)';
+      c.fillText(`${done ? '[ok]' : running ? '[..]' : '[  ]'} ${name}`, W - 230, y);
     });
     t++;
     activeBgRaf = requestAnimationFrame(frame);
