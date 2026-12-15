@@ -34,10 +34,11 @@ js/main.js            wires the parts together
 js/physics.js         the bubble simulation, no DOM (unit tested)
 js/draw.js            draws bubbles, shared walls and droplets on a canvas
 js/field.js           the hero: layout, labels, pointer input, blowing the bubbles in
+js/names.js           where each bubble's name sits, clear of shared walls (unit tested)
 js/overlay.js         the project dialog: open and close, #p/<slug> links, history, focus
 js/figures.js         one animated SVG figure per project
 js/wand.js            Contact: press and hold to blow a bubble
-tests/                node --test suite for physics.js
+tests/                node --test suite for physics.js and names.js
 reports/              the PDFs the reports link to
 ```
 

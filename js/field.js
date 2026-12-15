@@ -5,6 +5,7 @@ import {
   setPointer, clearPointer, grab, drag, release, popBubble, respawn, blow, slosh, hitTest, kick, lerp,
 } from './physics.js';
 import { drawWorld } from './draw.js';
+import { nameSpot } from './names.js';
 
 const DESIGN_BASE = 78;   // radius of the biggest bubble on a wide screen
 const TEXT_PAD = 8;       // room the bubbles leave around text
@@ -197,25 +198,8 @@ export function createField({ hero, projects, reduced, onOpen }) {
         it.shown = show;
       }
       if (!show) continue;
-      // A shared wall cuts the bubble short, so centre the name in what is left:
-      // halfway between the wall (xp from the centre) and the far rim...
-      const bx = lerp(b.px, b.x, a), by = lerp(b.py, b.y, a), r = b.R * b.s;
-      let sx = 0, sy = 0;
-      for (const o of b.bonds) {
-        const dx = bx - lerp(o.px, o.x, a), dy = by - lerp(o.py, o.y, a), d = Math.hypot(dx, dy) || 1;
-        const ro = o.R * o.s, xp = (d * d + r * r - ro * ro) / (2 * d);
-        const shift = Math.max(0, (r - xp) / 2) * 0.85;
-        sx += (dx / d) * shift;
-        sy += (dy / d) * shift;
-      }
-      // ...but never so far that a long name runs into the rim on that side.
-      const s = Math.min(b.s, 1.3), len = Math.hypot(sx, sy);
-      if (len > 0 && it.half) {
-        const reach = (Math.abs(sx) * it.half.w + Math.abs(sy) * it.half.h) * (s / len);
-        const k = Math.min(len, Math.max(0, r * 0.92 - reach)) / len;
-        sx *= k;
-        sy *= k;
-      }
+      const bx = lerp(b.px, b.x, a), by = lerp(b.py, b.y, a);
+      const { sx, sy, s } = nameSpot(b, bx, by, a, Math.min(b.s, 1.3), it.half);
       it.label.style.transform = `translate3d(${(bx + sx).toFixed(1)}px,${(by + sy).toFixed(1)}px,0) translate(-50%,-50%) scale(${s.toFixed(3)})`;
     }
   }

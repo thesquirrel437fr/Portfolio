@@ -5,6 +5,6 @@
   "description": "calebhowell.org: plain HTML, CSS and JavaScript, no build step.",
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\"",
-    "coverage": "node --test --experimental-test-coverage --test-coverage-include=js/physics.js \"tests/*.test.mjs\""
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=js/physics.js --test-coverage-include=js/names.js \"tests/*.test.mjs\""
   }
 }
