@@ -1,1334 +1,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Caleb — Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caleb Howell</title>
+<meta name="description" content="Caleb Howell, cybersecurity student at Walla Walla University: incident and risk reports, network monitoring and filtering tools, a self-run lab, and other projects.">
+<meta name="theme-color" content="#0e0c0a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%230e0c0a' stroke='%23f5a524' stroke-width='2.5'/%3E%3Cpath d='M9.5 12.5a8 8 0 0 1 5-4.6' fill='none' stroke='%23e8e1d4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-<template id="__bundler_thumbnail" data-bg-color="#0e0c0a">
-  <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-    <!-- Ring -->
-    <circle cx="200" cy="200" r="130" fill="none" stroke="rgba(245,165,36,0.35)" stroke-width="1" stroke-dasharray="6 14"/>
-    <!-- Glow ring -->
-    <circle cx="200" cy="200" r="130" fill="none" stroke="rgba(245,165,36,0.15)" stroke-width="10"/>
-    <!-- Center bubble -->
-    <circle cx="200" cy="200" r="44" fill="rgba(245,165,36,0.1)" stroke="rgba(245,165,36,0.6)" stroke-width="1.5"/>
-    <text x="200" y="196" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(245,165,36,0.9)" letter-spacing="3">PROJECTS</text>
-    <text x="200" y="212" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="rgba(232,225,212,0.9)" font-style="italic">14</text>
-    <!-- Orbit bubbles -->
-    <circle cx="330" cy="200" r="22" fill="rgba(245,165,36,0.08)" stroke="rgba(245,165,36,0.3)" stroke-width="1"/>
-    <circle cx="265" cy="86"  r="20" fill="rgba(245,165,36,0.08)" stroke="rgba(245,165,36,0.3)" stroke-width="1"/>
-    <circle cx="135" cy="86"  r="19" fill="rgba(245,165,36,0.08)" stroke="rgba(245,165,36,0.3)" stroke-width="1"/>
-    <circle cx="70"  cy="200" r="21" fill="rgba(245,165,36,0.08)" stroke="rgba(245,165,36,0.3)" stroke-width="1"/>
-    <circle cx="135" cy="314" r="20" fill="rgba(245,165,36,0.08)" stroke="rgba(245,165,36,0.3)" stroke-width="1"/>
-    <circle cx="265" cy="314" r="19" fill="rgba(245,165,36,0.08)" stroke="rgba(245,165,36,0.3)" stroke-width="1"/>
-    <circle cx="313" cy="107" r="20" fill="rgba(245,165,36,0.08)" stroke="rgba(245,165,36,0.3)" stroke-width="1"/>
-  </svg>
-</template>
-<style>
-  :root {
-    --bg: #0e0c0a;
-    --bg-2: #161311;
-    --ink: #e8e1d4;
-    --ink-dim: #8c8579;
-    --amber: #f5a524;
-    --amber-deep: #c97b0f;
-    --rule: #2a2520;
-    --mono: 'JetBrains Mono', ui-monospace, monospace;
-    --serif: 'Fraunces', Georgia, serif;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--serif);
-    font-weight: 350;
-    line-height: 1.6;
-    overflow-x: hidden;
-    background-image:
-      radial-gradient(ellipse at top left, rgba(245,165,36,0.06), transparent 60%),
-      radial-gradient(ellipse at bottom right, rgba(201,123,15,0.04), transparent 50%);
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PScwIDAgMjAwIDIwMCcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC45Jy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+");
-  }
-
-  ::selection { background: var(--amber); color: var(--bg); }
-  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-
-  /* ── HEADER ── */
-  header {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    padding: 1.5rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 50;
-    backdrop-filter: blur(8px);
-    background: rgba(14,12,10,0.6);
-    border-bottom: 1px solid var(--rule);
-  }
-  .logo { font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.1em; color: var(--amber); }
-  .logo::before { content: '▸ '; opacity: 0.7; }
-  nav ul { list-style: none; display: flex; gap: 2rem; }
-  nav a { color: var(--ink-dim); text-decoration: none; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.05em; transition: color 0.2s; }
-  nav a:hover { color: var(--amber); }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    align-items: center;
-    gap: 4rem;
-    padding-top: 6rem;
-  }
-  .hero-meta { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.15em; line-height: 2; border-left: 2px solid var(--amber); padding-left: 1.5rem; animation: fadeIn 1s ease-out; }
-  .hero-meta span { color: var(--ink); }
-  .hero-title { font-family: var(--serif); font-size: clamp(3rem, 9vw, 8rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.04em; font-style: italic; animation: slideUp 1s ease-out 0.2s both; }
-  .hero-title em { font-style: normal; color: var(--amber); font-weight: 400; }
-  .hero-tagline { margin-top: 2rem; font-size: 1.15rem; color: var(--ink-dim); max-width: 42ch; animation: slideUp 1s ease-out 0.4s both; }
-  .hero-cta { margin-top: 3rem; display: flex; gap: 1.5rem; animation: slideUp 1s ease-out 0.6s both; }
-  .btn { font-family: var(--mono); font-size: 0.85rem; padding: 0.9rem 1.8rem; border: 1px solid var(--rule); color: var(--ink); text-decoration: none; background: transparent; transition: all 0.25s; letter-spacing: 0.05em; }
-  .btn:hover { border-color: var(--amber); color: var(--amber); background: rgba(245,165,36,0.05); }
-  .btn-primary { background: var(--amber); border-color: var(--amber); color: var(--bg); }
-  .btn-primary:hover { background: var(--amber-deep); border-color: var(--amber-deep); color: var(--bg); }
-
-  /* ── SECTION ── */
-  .section { padding: 8rem 0; position: relative; }
-  .section-label { font-family: var(--mono); font-size: 0.75rem; color: var(--amber); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
-  .section-label::before { content: '— '; }
-  .section-heading { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300; letter-spacing: -0.02em; margin-bottom: 3rem; max-width: 24ch; line-height: 1.05; }
-  .section-heading em { color: var(--amber); font-style: italic; }
-
-  /* ── ORBITAL RING ── */
-  #orbit-stage {
-    position: relative;
-    width: 100%;
-    height: 700px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: visible;
-  }
-
-  #orbit-canvas {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .center-bubble {
-    position: absolute;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, rgba(245,165,36,0.3), rgba(245,165,36,0.06) 60%, transparent);
-    border: 1.5px solid rgba(245,165,36,0.55);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    box-shadow: 0 0 50px rgba(245,165,36,0.18), 0 0 100px rgba(245,165,36,0.07), inset 0 0 30px rgba(245,165,36,0.06);
-    animation: centerPulse 3.5s ease-in-out infinite;
-    user-select: none;
-    pointer-events: none;
-  }
-  .center-bubble-label { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.28em; color: var(--amber); text-transform: uppercase; }
-  .center-bubble-num { font-family: var(--serif); font-style: italic; font-size: 1.7rem; font-weight: 300; color: var(--ink); margin-top: 3px; }
-
-  @keyframes centerPulse {
-    0%,100% { box-shadow: 0 0 50px rgba(245,165,36,0.18), 0 0 100px rgba(245,165,36,0.07), inset 0 0 30px rgba(245,165,36,0.06); }
-    50% { box-shadow: 0 0 70px rgba(245,165,36,0.28), 0 0 130px rgba(245,165,36,0.12), inset 0 0 40px rgba(245,165,36,0.1); }
-  }
-
-  .project-bubble {
-    position: absolute;
-    border-radius: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    cursor: pointer;
-    z-index: 5;
-    padding: 14px;
-    will-change: left, top;
-    transition: box-shadow 0.25s, border-color 0.25s;
-  }
-  .project-bubble::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, rgba(245,165,36,0.14), rgba(14,12,10,0.92) 70%);
-    border: 1px solid rgba(245,165,36,0.22);
-    transition: border-color 0.25s;
-    box-shadow: 0 0 22px rgba(245,165,36,0.07), inset 0 0 18px rgba(245,165,36,0.04);
-    backdrop-filter: blur(6px);
-  }
-  .project-bubble:hover::before {
-    border-color: rgba(245,165,36,0.65);
-    box-shadow: 0 0 40px rgba(245,165,36,0.22), inset 0 0 22px rgba(245,165,36,0.09);
-  }
-  .project-bubble:hover { z-index: 20; }
-  .project-bubble:hover .bubble-name { color: var(--amber); }
-  .bubble-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
-  .bubble-num { font-family: var(--mono); font-size: 0.54rem; color: var(--amber); letter-spacing: 0.15em; margin-bottom: 3px; opacity: 0.75; }
-  .bubble-name { font-family: var(--serif); font-style: italic; font-size: 0.8rem; font-weight: 400; color: var(--ink); line-height: 1.2; transition: color 0.2s; margin-bottom: 5px; }
-  .bubble-teaser { font-family: var(--mono); font-size: 0.52rem; color: var(--ink-dim); line-height: 1.4; max-width: 88%; opacity: 0.75; }
-
-  /* ── HINT ── */
-  .orbit-hint { text-align: center; font-family: var(--mono); font-size: 0.7rem; color: var(--ink-dim); letter-spacing: 0.12em; margin-top: 1.5rem; opacity: 0.55; animation: fadeIn 2s ease-out 1s both; }
-
-  /* ── OVERLAY ── */
-  #project-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s ease;
-  }
-  #project-overlay.open { opacity: 1; pointer-events: all; }
-
-  .overlay-bg { position: absolute; inset: 0; transition: opacity 0.4s; }
-
-  .overlay-content {
-    position: relative;
-    z-index: 10;
-    max-width: 740px;
-    width: 90%;
-    background: rgba(10,8,6,0.85);
-    backdrop-filter: blur(24px);
-    border: 1px solid rgba(245,165,36,0.18);
-    padding: 3.5rem;
-    transform: translateY(28px) scale(0.98);
-    transition: transform 0.4s ease;
-    box-shadow: 0 0 100px rgba(0,0,0,0.7), 0 0 50px rgba(245,165,36,0.04);
-  }
-  #project-overlay.open .overlay-content { transform: translateY(0) scale(1); }
-
-  .overlay-close { position: absolute; top: 1.5rem; right: 1.5rem; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-dim); cursor: pointer; background: none; border: 1px solid var(--rule); padding: 0.4rem 0.8rem; transition: all 0.2s; letter-spacing: 0.05em; }
-  .overlay-close:hover { color: var(--amber); border-color: var(--amber); }
-  .overlay-num { font-family: var(--mono); font-size: 0.7rem; color: var(--amber); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; }
-  .overlay-title { font-family: var(--serif); font-style: italic; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 300; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 1.5rem; color: var(--ink); }
-  .overlay-title em { color: var(--amber); font-style: normal; }
-  .overlay-desc { font-size: 1rem; color: var(--ink-dim); line-height: 1.65; margin: 0 0 2rem; padding: 0; list-style: none; max-width: 60ch; }
-  .overlay-desc li { position: relative; padding-left: 1.35rem; margin-bottom: 0.6rem; }
-  .overlay-desc li::before { content: '—'; position: absolute; left: 0; color: var(--amber); }
-  .overlay-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
-  .overlay-tag { font-family: var(--mono); font-size: 0.7rem; padding: 0.3rem 0.7rem; border: 1px solid rgba(245,165,36,0.22); color: var(--amber); letter-spacing: 0.05em; background: rgba(245,165,36,0.05); }
-  .overlay-link { font-family: var(--mono); font-size: 0.85rem; color: var(--bg); text-decoration: none; background: var(--amber); padding: 0.8rem 1.6rem; display: inline-block; transition: background 0.2s; letter-spacing: 0.05em; }
-  .overlay-link:hover { background: var(--amber-deep); }
-
-  /* ── ABOUT ── */
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
-  .about-text { font-size: 1.15rem; color: var(--ink); line-height: 1.7; }
-  .about-text p + p { margin-top: 1.2rem; }
-  .about-text strong { color: var(--amber); font-weight: 500; }
-  .skills-grid { display: grid; gap: 2rem; }
-  .skill-group h4 { font-family: var(--mono); font-size: 0.75rem; color: var(--amber); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); }
-  .skill-list { font-family: var(--mono); font-size: 0.9rem; color: var(--ink-dim); line-height: 1.9; }
-
-  /* ── CONTACT ── */
-  .contact { text-align: center; padding: 10rem 0; border-top: 1px solid var(--rule); }
-  .contact-heading { font-family: var(--serif); font-style: italic; font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 300; line-height: 1; margin-bottom: 2rem; }
-  .contact-heading em { color: var(--amber); font-style: normal; }
-  .contact-email { font-family: var(--mono); font-size: 1.25rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; transition: color 0.2s, border-color 0.2s; }
-  .contact-email:hover { color: var(--amber); border-color: var(--amber); }
-  .socials { margin-top: 3rem; display: flex; gap: 2rem; justify-content: center; }
-  .socials a { font-family: var(--mono); font-size: 0.85rem; color: var(--ink-dim); text-decoration: none; letter-spacing: 0.05em; }
-  .socials a:hover { color: var(--amber); }
-
-  footer { border-top: 1px solid var(--rule); padding: 2rem; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  @media (max-width: 800px) {
-    header { padding: 1rem; }
-    nav ul { gap: 1rem; }
-    .container { padding: 0 1.25rem; }
-    .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 8rem; }
-    .hero-meta { border-left: none; border-top: 2px solid var(--amber); padding-left: 0; padding-top: 1rem; }
-    .two-col { grid-template-columns: 1fr; gap: 3rem; }
-    .section { padding: 5rem 0; }
-    .contact { padding: 6rem 0; }
-    #orbit-stage { height: 500px; }
-    .overlay-content { padding: 2rem; }
-  }
-</style>
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script type="text/babel" src="tweaks-panel.jsx"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<script>
+  // Before the first paint: scripts run, and whether the visitor is fine with motion.
+  document.documentElement.classList.add('js');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+</script>
+<script type="module" src="/js/main.js"></script>
 </head>
 <body>
+<a class="skip" href="#work">Skip to the project list</a>
 
-<header>
-  <div class="logo">CALEB.DEV</div>
-  <nav>
-    <ul>
-      <li><a href="#work">work</a></li>
-      <li><a href="#about">about</a></li>
-      <li><a href="#contact">contact</a></li>
-    </ul>
-  </nav>
+<header class="top">
+  <a class="mark" href="#top">Caleb Howell</a>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 
-<main class="container">
-
-  <section class="hero">
-    <div class="hero-meta">
-      <div>STATUS &nbsp;<span>// AVAILABLE</span></div>
-      <div>LOCATION &nbsp;<span>// WALLA WALLA, WA</span></div>
-      <div>FOCUS &nbsp;<span>// CYBERSECURITY</span></div>
-      <div>YEAR &nbsp;<span>// 2026</span></div>
+<main id="top">
+  <section class="hero" aria-labelledby="name">
+    <div class="hero-text">
+      <h1 id="name" class="obstacle">Caleb<br>Howell</h1>
+      <p class="intro obstacle">I study cybersecurity at Walla Walla University. I write up breaches and risk assessments, run a small lab of Windows, Linux and macOS machines, and build the tools that monitor and filter a school network.</p>
+      <p class="intro obstacle">I'm looking for an internship in security or AI tooling.</p>
+      <p class="links obstacle">
+        <a href="mailto:thesquirrel437@gmail.com">thesquirrel437@gmail.com</a>
+        <a href="https://github.com/thesquirrel437fr">GitHub</a>
+        <a href="https://www.linkedin.com/in/caleb-howell-28979540a/">LinkedIn</a>
+      </p>
     </div>
-    <div>
-      <h1 class="hero-title">Caleb<br>builds <em>things</em><br>that run.</h1>
-      <p class="hero-tagline">Cybersecurity student at Walla Walla University. I write C++, run servers, build with local AI, break hardware, and generally enjoy the parts of computing nobody else wants to touch.</p>
-      <div class="hero-cta">
-        <a href="#work" class="btn btn-primary">view work</a>
-        <a href="#contact" class="btn">get in touch</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="work">
-    <div class="section-label reveal">selected projects</div>
-    <h2 class="section-heading reveal">Things I've <em>shipped</em>, broken, and shipped again.</h2>
-    <div id="orbit-stage">
-      <canvas id="orbit-canvas"></canvas>
-      <div class="center-bubble">
-        <div class="center-bubble-label">projects</div>
-        <div class="center-bubble-num">14</div>
-      </div>
-    </div>
-    <p class="orbit-hint">// click any bubble to explore</p>
-  </section>
-
-  <section class="section" id="about">
-    <div class="section-label reveal">about</div>
-    <h2 class="section-heading reveal">A short <em>elevator pitch</em>.</h2>
-    <div class="two-col">
-      <div class="about-text reveal">
-        <p>I'm a <strong>Cybersecurity</strong> student at Walla Walla University, currently working through C++, data structures, and the kind of low-level fundamentals that most people skip.</p>
-        <p>Outside of class I run servers, ship web apps, build with local AI (Ollama, ComfyUI, custom Claude Code tooling), build robotics and hardware projects, operate a self-hosted short-form video pipeline, and play more Rocket League than I should admit. I like problems that involve pointers, packets, or the words "permission denied."</p>
-        <p>Looking for internships and side projects in <strong>security</strong>, <strong>AI tooling</strong>, or anything where I get to work close to the metal.</p>
-      </div>
-      <div class="skills-grid reveal">
-        <div class="skill-group"><h4>Security</h4><div class="skill-list">incident response &nbsp;·&nbsp; MITRE ATT&CK &nbsp;·&nbsp; Suricata &nbsp;·&nbsp; forensics &nbsp;·&nbsp; Linux hardening &nbsp;·&nbsp; VM isolation &nbsp;·&nbsp; network analysis</div></div>
-        <div class="skill-group"><h4>AI / ML</h4><div class="skill-list">Ollama &nbsp;·&nbsp; ComfyUI &nbsp;·&nbsp; Stable Diffusion &nbsp;·&nbsp; Claude Code &nbsp;·&nbsp; MCP &nbsp;·&nbsp; Fish-Speech &nbsp;·&nbsp; FFmpeg</div></div>
-        <div class="skill-group"><h4>Languages</h4><div class="skill-list">C++ &nbsp;·&nbsp; Python &nbsp;·&nbsp; JavaScript &nbsp;·&nbsp; Bash &nbsp;·&nbsp; PowerShell &nbsp;·&nbsp; SQL</div></div>
-        <div class="skill-group"><h4>Systems</h4><div class="skill-list">Linux &nbsp;·&nbsp; macOS &nbsp;·&nbsp; Windows &nbsp;·&nbsp; Raspberry Pi &nbsp;·&nbsp; VMware &nbsp;·&nbsp; Docker &nbsp;·&nbsp; Git &nbsp;·&nbsp; networking &nbsp;·&nbsp; Arduino</div></div>
-      </div>
+    <div class="field" hidden>
+      <canvas aria-hidden="true"></canvas>
+      <div class="labels" role="group" aria-label="Projects"></div>
+      <p class="readout obstacle"><span class="readout-text">Twelve projects. Drag them around, or click one to open it.</span> <a href="#work">See them as a list</a></p>
     </div>
   </section>
 
-  <section class="contact" id="contact">
-    <h2 class="contact-heading">Let's <em>build</em> something.</h2>
-    <a href="mailto:thesquirrel437@gmail.com" class="contact-email">thesquirrel437@gmail.com</a>
-    <div class="socials">
-      <a href="https://github.com/thesquirrel437fr" target="_blank">github</a>
-      <a href="https://www.linkedin.com/in/caleb-howell-28979540a/" target="_blank">linkedin</a>
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title" class="title">Work</h2>
+      <p class="lede">Security reports and the site for my consultancy, the tools I run on a school network, my own lab, and a few things built for fun.</p>
+
+      <section class="group" aria-labelledby="g-security">
+        <h3 id="g-security">Security</h3>
+        <div class="entries">
+          <article id="incident-analysis" data-slug="incident-analysis" data-short="Incident analysis" data-weight="3" data-group="security"
+            data-teaser="Forensic write-up of a simulated breach, from the first port scan to containment.">
+            <h4>Incident analysis</h4>
+            <p class="sum">Forensic write-up of a simulated breach at a fictional company, Cloud Services, Inc.</p>
+            <ul>
+              <li>Traced the attack through auth.log, Suricata alerts and auditd records: a port scan, then an SSH brute force that got in after 807 failed guesses in about 35 minutes.</li>
+              <li>The attacker added a backdoor account with sudo rights, logged in again over loopback to hide their address, and staged more than 100 financial files for exfiltration.</li>
+              <li>The logs show the files were staged, not that they left. The report lists the firewall logs that would settle it, and says to treat it as a breach if they don't exist.</li>
+              <li>Mapped each step to MITRE ATT&amp;CK and wrote a phased fix plan that accounts for HIPAA and PCI DSS notification rules.</li>
+            </ul>
+            <p class="tech">Incident response · MITRE ATT&amp;CK · Suricata · auditd</p>
+            <p class="go"><a href="/reports/incident-analysis.pdf">Read the report (PDF)</a></p>
+          </article>
+
+          <article id="risk-report" data-slug="risk-report" data-short="Risk report" data-weight="3" data-group="security"
+            data-teaser="Seven threats scored, six laws mapped and an 18-month plan for a health-tech company.">
+            <h4>Risk management report</h4>
+            <p class="sum">Risk assessment, mitigation plan and legal review for Health Network, Inc., a 600-person health-tech case study with offices in three US cities and Munich.</p>
+            <ul>
+              <li>Scored seven threats by likelihood and impact (NIST SP 800-30). Internet attacks on the three public products ranked first, at 20 out of 25.</li>
+              <li>Priced the fixes by annualized loss expectancy: segmentation, MFA, a web application firewall, privileged access management and tested failover. About $545K to set up and $630K a year.</li>
+              <li>Covered HIPAA, HITECH, PCI DSS, state breach laws, GDPR and NIS2. One breach can start a 24-hour, a 72-hour and a 60-day notification clock at once.</li>
+              <li>Ends with a four-question test to run before deploying any monitoring, and an 18-month plan to HITRUST r2 certification.</li>
+            </ul>
+            <p class="tech">NIST SP 800-30 · HIPAA · GDPR · NIS2 · PCI DSS · HITRUST</p>
+            <p class="go"><a href="/reports/health-network-risk-report.pdf">Read the report (PDF)</a></p>
+          </article>
+
+          <article id="earthshaker" data-slug="earthshaker" data-short="Earthshaker Security" data-weight="3" data-group="security"
+            data-teaser="The site for my security consultancy, with customer accounts and a free passive scan.">
+            <h4>Earthshaker Security</h4>
+            <p class="sum">The website for my security consultancy, with customer accounts and a free passive scan.</p>
+            <ul>
+              <li>Astro on Cloudflare Pages. Pages Functions and a D1 database handle accounts, scans and forms.</li>
+              <li>A signed-in customer can scan their domain: DNS, TLS certificate, security headers, certificate transparency logs and known vulnerabilities, with a PDF report.</li>
+              <li>Sign-up by emailed code, password reset and per-device sessions. Turnstile guards every form that sends mail to an address someone typed in.</li>
+              <li>Bot traps and rate limits on every form, a double opt-in newsletter, and a deploy that checks the live site after each push.</li>
+            </ul>
+            <p class="tech">Astro · Cloudflare Pages · D1 · Workers · Turnstile</p>
+            <p class="go"><a href="https://earthshakersecurity.com/">earthshakersecurity.com</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="g-school">
+        <h3 id="g-school">School network</h3>
+        <div class="entries">
+          <article id="network-dashboard" data-slug="network-dashboard" data-short="Network dashboard" data-weight="2.4" data-group="school"
+            data-teaser="One screen for a school network of about 486 hosts, refreshed every 30 seconds.">
+            <h4>School network dashboard</h4>
+            <p class="sum">One screen for a school network of about 486 hosts, 26 access points and at least 12 managed switches, refreshed every 30 seconds.</p>
+            <ul>
+              <li>Reads every switch over SSH with asyncssh, using the older key exchange the hardware needs. Current paramiko can't connect to it.</li>
+              <li>Ties each MAC address to a person through the DHCP lease, the auth session, the Active Directory log, the NetBIOS name and the Aruba client list.</li>
+              <li>Keeps a student watchlist working through ChromeOS MAC randomization, flags likely VPN use, ranks the heaviest users, and can cut off a single device.</li>
+            </ul>
+            <p class="tech">Python · asyncssh · Aruba · Active Directory</p>
+          </article>
+
+          <article id="web-filter" data-slug="web-filter" data-short="Web filter" data-weight="2.4" data-group="school"
+            data-teaser="A school's content filter, run by an AI agent through the vendor's undocumented API.">
+            <h4>AI-run web filter</h4>
+            <p class="sum">A school's content filter, operated by an AI agent through the vendor's undocumented REST API.</p>
+            <ul>
+              <li>The agent handles login tokens, device registration, policy reads, and updates to signatures and URL lists.</li>
+              <li>More than 9,000 sites are blocked by policy across campus.</li>
+              <li>Version 2 replaced a 403-domain blocklist with gaming, streaming and social rules that still allow YouTube, Instagram and Spotify for class.</li>
+              <li>Blocks VPNs, proxies and tunnels (NordVPN, ExpressVPN, ProtonVPN, Surfshark, Tor, WireGuard, WARP) and leaves Tailscale open for staff.</li>
+              <li>Per-student allowlists by class period, alerts that name who hit a blocked site, a per-device kill switch, and a CIPA compliance audit.</li>
+            </ul>
+            <p class="tech">Python · Hermes Agent · REST API · CIPA</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="g-lab">
+        <h3 id="g-lab">Lab and agents</h3>
+        <div class="entries">
+          <article id="home-lab" data-slug="home-lab" data-short="Home lab" data-weight="2.2" data-group="lab"
+            data-teaser="A Windows PC and a Mac mini that host my VMs, local models and agents.">
+            <h4>Home lab</h4>
+            <p class="sum">A Windows PC and a Mac mini, set up to keep running without anyone signed in.</p>
+            <ul>
+              <li>The Windows PC runs two headless Debian 13 VMs in VMware Workstation. They start at boot and I manage them over SSH.</li>
+              <li>The Mac mini serves local language models through Ollama to the other machines.</li>
+              <li>Tailscale access rules limit each tagged machine to the ports it needs.</li>
+              <li>It hosts my AI agents and a Minecraft server for campus, with nightly backups.</li>
+              <li>Campus DNS silently ignored the VMs' unregistered MAC addresses; pointing them at public resolvers fixed it.</li>
+            </ul>
+            <p class="tech">VMware · Debian · macOS · Tailscale · Ollama · SSH</p>
+          </article>
+
+          <article id="agent-fleet" data-slug="agent-fleet" data-short="Agent fleet" data-weight="2.2" data-group="lab"
+            data-teaser="Four AI agents on schedules, each with one job.">
+            <h4>Agent fleet</h4>
+            <p class="sum">Four AI agents built on Hermes Agent, each with one job, running on schedules.</p>
+            <ul>
+              <li>The lead agent does penetration-testing work from a library of 182 skills: network exploitation, red teaming, wireless, cloud and macOS.</li>
+              <li>The markets agent runs nine scheduled strategies on Alpaca, from pre-market analysis to options entries and a daily review.</li>
+              <li>The career agent finds jobs, tracks applications and writes company briefs.</li>
+              <li>The systems agent reviews the others' code and architecture through its own MCP server.</li>
+              <li>They report to a shared Discord channel and reach each other over Tailscale.</li>
+            </ul>
+            <p class="tech">Hermes Agent · MCP · Tailscale · Discord</p>
+          </article>
+
+          <article id="shortform" data-slug="shortform" data-short="ShortForm Engine" data-weight="2" data-group="lab"
+            data-teaser="Vertical short videos made start to finish on my own machines.">
+            <h4>ShortForm Engine</h4>
+            <p class="sum">Makes vertical short videos from start to finish without any paid service.</p>
+            <ul>
+              <li>Ollama writes the script and a local text-to-speech model voices it.</li>
+              <li>FFmpeg combines the voice, an animated avatar and gameplay footage into a 1080×1920 MP4.</li>
+              <li>The work is split between the Mac mini and the PC's RTX 3080.</li>
+            </ul>
+            <p class="tech">Python · Ollama · FFmpeg · text-to-speech</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="g-other">
+        <h3 id="g-other">Other projects</h3>
+        <div class="entries">
+          <article id="trading-scanner" data-slug="trading-scanner" data-short="Trading scanner" data-weight="1.6"
+            data-teaser="Paper trading until a strategy clears a 1.3 profit factor over 100 trades.">
+            <h4>Trading scanner</h4>
+            <p class="sum">A paper-trading research system on the Alpaca API.</p>
+            <ul>
+              <li>Tests VWAP mean reversion and put credit spreads with vectorized backtests, and reconciles profit and loss trade by trade (FIFO).</li>
+              <li>No strategy trades real money until it reaches a profit factor of 1.3 over at least 100 closed trades.</li>
+            </ul>
+            <p class="tech">Python · Alpaca API · backtesting · options</p>
+          </article>
+
+          <article id="wallawallacaf" data-slug="wallawallacaf" data-short="WallaWallaCaf" data-weight="2"
+            data-teaser="Is the cafeteria worth it today? A parody site for Walla Walla students.">
+            <h4>WallaWallaCaf</h4>
+            <p class="sum">A parody site for Walla Walla students that answers one question: is the cafeteria worth it today?</p>
+            <ul>
+              <li>Daily scores, dish-by-dish ratings and a student vote.</li>
+              <li>Plan B prices meal kits from the local Walmart and works out the cost per meal.</li>
+              <li>A list of cheap places nearby with hours and prices. Installs as an app on a phone.</li>
+            </ul>
+            <p class="tech">JavaScript · PWA</p>
+            <p class="go"><a href="https://wallawallacaf.tech/">wallawallacaf.tech</a></p>
+          </article>
+
+          <article id="cube-solver" data-slug="cube-solver" data-short="Cube solver" data-weight="1.5"
+            data-teaser="A webcam reads the cube, servos turn it, solved in under 90 seconds.">
+            <h4>Rubik's cube solver</h4>
+            <p class="sum">A webcam reads each face, Kociemba's two-phase algorithm finds a short solution, and servo grippers turn the cube. A full solve takes under 90 seconds.</p>
+            <p class="tech">Python · Arduino · computer vision · servos</p>
+          </article>
+
+          <article id="choice-engine" data-slug="choice-engine" data-short="Choice Engine" data-weight="1.5"
+            data-teaser="A choose-your-own-adventure game in C++, with a dragon at the end.">
+            <h4>Choice Engine</h4>
+            <p class="sum">A choose-your-own-adventure game in C++ and raylib, inspired by The Stanley Parable, with branching scenes, animated sprites and a dragon boss fight. A three-person class project.</p>
+            <p class="tech">C++ · raylib</p>
+          </article>
+        </div>
+      </section>
     </div>
   </section>
 
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="wrap cols">
+      <div>
+        <h2 id="about-title" class="title">About</h2>
+        <p>I'm a cybersecurity student at Walla Walla University, taking C++ and data structures right now.</p>
+        <p>Most of the projects above began as a problem in front of me: a school network nobody could see into, a web filter with no public API, a lab that had to stay up while I was in class.</p>
+        <p>I also build hardware, and I play a lot of Rocket League.</p>
+      </div>
+      <dl>
+        <dt>Security</dt><dd>Incident response, MITRE ATT&amp;CK, Suricata, forensics, risk assessment, Linux hardening, network analysis</dd>
+        <dt>AI tools</dt><dd>Ollama, ComfyUI, Stable Diffusion, Claude Code, MCP, FFmpeg</dd>
+        <dt>Languages</dt><dd>C++, Python, JavaScript, Bash, PowerShell, SQL</dd>
+        <dt>Systems</dt><dd>Linux, macOS, Windows, VMware, Docker, Git, Raspberry Pi, Arduino, networking</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <canvas class="wand-air" aria-hidden="true" hidden></canvas>
+    <div class="wrap">
+      <div class="contact-text">
+        <h2 id="contact-title" class="title">Contact</h2>
+        <p>Email is the quickest way to reach me.</p>
+        <p class="contact-links">
+          <a class="email" href="mailto:thesquirrel437@gmail.com">thesquirrel437@gmail.com</a>
+          <a href="https://github.com/thesquirrel437fr">GitHub</a>
+          <a href="https://www.linkedin.com/in/caleb-howell-28979540a/">LinkedIn</a>
+        </p>
+      </div>
+      <div class="wand" hidden>
+        <p class="wand-hint">Press and hold here to blow a bubble.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div>© 2026 Caleb. Built with HTML, stubbornness, and one good cup of coffee.</div>
-  <div>v3.4.0 — 12 projects, orbital edition</div>
+<footer class="foot">
+  <div class="wrap"><span>© 2026 Caleb Howell</span><span>Walla Walla, Washington</span></div>
 </footer>
 
-<!-- OVERLAY -->
-<div id="project-overlay">
-  <div class="overlay-bg" id="overlay-bg"></div>
-  <div class="overlay-content">
-    <button class="overlay-close" id="overlay-close">[ esc ]</button>
-    <div class="overlay-num" id="overlay-num"></div>
-    <h2 class="overlay-title" id="overlay-title"></h2>
-    <ul class="overlay-desc" id="overlay-desc"></ul>
-    <div class="overlay-tags" id="overlay-tags"></div>
-    <a href="#" class="overlay-link" id="overlay-link" target="_blank"></a>
+<dialog id="project" class="project" aria-labelledby="dlg-title">
+  <div class="dlg">
+    <button class="dlg-close" type="button">Close</button>
+    <div class="dlg-figure"></div>
+    <div class="dlg-text">
+      <h2 id="dlg-title" tabindex="-1"></h2>
+      <div class="dlg-body"></div>
+      <nav class="dlg-nav" aria-label="Other projects">
+        <button class="dlg-prev" type="button"></button>
+        <button class="dlg-next" type="button"></button>
+      </nav>
+    </div>
   </div>
-</div>
-
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-// ─── PROJECT DATA ───────────────────────────────────────────────
-const PROJECTS = [
-  {
-    id: "01", name: "Incident Analysis", teaser: "Forensic\nlog deep-dive", bg: drawForensics,
-    desc: ["Reconstructed a simulated breach at \"Cloud Services, Inc.\" end-to-end: SSH brute force → privilege escalation → backup-account persistence → loopback pivot.", "Recovered 100+ files staged for exfiltration from auth.log, Suricata alerts, and auditd events.", "Mapped every step to MITRE ATT&CK; produced a phased remediation roadmap accounting for HIPAA / PCI-DSS exposure."],
-    tags: ["incident response", "MITRE ATT&CK", "log analysis", "forensics"],
-    link: "/reports/incident-analysis.pdf", linkLabel: "read report", size: 110, speed: 0.00032,
-  },
-  {
-    id: "02", name: "Risk Management Report", teaser: "HIPAA · GDPR · NIS2\nrisk program", bg: drawRiskMatrix,
-    desc: ["Built a full risk program for \"Health Network, Inc.\", a case-study health-tech company: 600+ staff, three internet-facing products, offices in the US and Munich.",
-      "Ranked seven threats on the NIST SP 800-30 likelihood × impact scale; costed countermeasures with annualized loss expectancy: WAF, segmentation, MFA, privileged access management, tested failover (~$545K setup, ~$630K/yr).",
-      "Mapped legal exposure across HIPAA/HITECH, PCI DSS, state breach laws, GDPR, and Germany's NIS2, where one incident can start 24-hour, 72-hour, and 60-day notification clocks at once.",
-      "Wrote a four-question ethics test (necessity, proportionality, transparency, accountability) and an 18-month roadmap to HITRUST r2 certification."],
-    tags: ["risk management", "NIST 800-30", "HIPAA", "GDPR", "NIS2", "PCI DSS", "compliance"],
-    link: "/reports/health-network-risk-report.pdf", linkLabel: "read report", size: 108, speed: 0.00036,
-  },
-  {
-    id: "03", name: "Earthshaker Security", teaser: "Security consultancy\nsite · free scans", bg: drawEarthshaker,
-    desc: ["My security consultancy's site: Astro on Cloudflare Pages, with Pages Functions and a D1 database behind it.",
-      "Free passive scan from a customer dashboard: DNS, TLS certificates, security headers, certificate-transparency logs, and known-vulnerability lookups, run by our own custom tooling framework, with a downloadable PDF report.",
-      "Customer accounts: sign-up by emailed code, password reset, long-lived sessions with device management, Turnstile on every form that emails a stranger.",
-      "Hardened forms: bot traps, per-visitor and global rate limits sized to the mail plan, double opt-in newsletter. CI builds, deploys, checks the live site, and sends the newsletter."],
-    tags: ["Astro", "Cloudflare Pages", "D1", "Workers", "auth", "rate limiting", "security scanning"],
-    link: "https://earthshakersecurity.com/", linkLabel: "visit site", size: 106, speed: 0.0004,
-  },
-  {
-    id: "04", name: "Agent Fleet", teaser: "Autonomous multi-agent\norchestration", bg: drawLLM,
-    desc: ["Fleet lead runs 182-skill pentesting operations — network exploitation, red team, wireless, cloud, macOS.", "Markets agent executes 9 cron-scheduled strategies on live Alpaca: pre-market analysis, options entry/exit, mean-reversion, daily post-mortems.", "Career agent runs the full job pipeline — discovery, application tracking, dossiers, battle-ready briefs.", "Systems agent is the fleet builder — every other agent delegates code review and architecture through his MCP tool server.", "All cron-scheduled, coordinated through a Discord War Room + Tailscale mesh, orchestrated via Hermes Agent."],
-    tags: ["Hermes", "MCP", "pentesting", "trading", "career ops", "code review", "Tailscale", "orchestration"],
-    link: "#", linkLabel: "details", size: 102, speed: 0.00048,
-  },
-  {
-    id: "05", name: "Choice Engine", teaser: "C++ branching\nadventure game", bg: drawGame,
-    desc: ["A Stanley Parable–inspired choose-your-own-adventure in C++ with raylib.", "Animated sprites, branching narrative scenes, a dragon boss fight, scrolling credits.", "Group project, three-person team."],
-    tags: ["C++", "raylib", "OOP", "game design"],
-    link: "#", linkLabel: "view repo", size: 96, speed: 0.00028,
-  },
-  {
-    id: "06", name: "Home Lab", teaser: "Multi-OS\nalways-on lab", bg: drawHomeLab,
-    desc: ["Always-on lab across three machines, joined on a Tailscale mesh whose access grants limit tagged devices to only the ports they need.",
-      "A Windows 11 / RTX 3080 host runs headless Debian 13 VMs in VMware Workstation that start at boot, with no sign-in needed, and are managed over SSH.",
-      "An M4 Mac mini serves local LLMs through Ollama to the rest of the tailnet.",
-      "Runs the four-agent Hermes fleet, a campus Minecraft server with nightly backups, and the test bench for my network and scanning tools.",
-      "Real-world debugging along the way, e.g. campus DNS silently ignoring unregistered VM MACs, fixed by pinning public resolvers."],
-    tags: ["VMware", "Debian", "macOS", "Windows", "Tailscale", "Ollama", "SSH"],
-    link: "#", linkLabel: "details", size: 98, speed: 0.00042,
-  },
-  {
-    id: "07", name: "Rubik's Cube Solver", teaser: "CV + servo\nautomated solving", bg: drawRubik,
-    desc: ["Computer vision reads each face via webcam; servo-driven grippers execute the turns.", "Kociemba's two-phase algorithm for near-optimal solutions.", "Full solve in under 90 seconds."],
-    tags: ["computer vision", "servos", "algorithms", "Python", "Arduino"],
-    link: "#", linkLabel: "details", size: 100, speed: 0.00034,
-  },
-  {
-    id: "08", name: "ShortForm Engine", teaser: "$0 short-form\nvideo pipeline", bg: drawShortForm,
-    desc: ["Self-hosted, zero-cost short-form video pipeline.", "Ollama writes scripts; Fish-Speech clones voices with a custom throat-rasp DSP chain.", "Animated avatar + word-synced captions over looping gameplay, composed by FFmpeg into 1080×1920 MP4.", "Split-host across Mac mini + Windows/RTX 3080."],
-    tags: ["Ollama", "Fish-Speech", "FFmpeg", "Python", "voice cloning", "local AI"],
-    link: "https://github.com/thesquirrel437fr/shortform-engine", linkLabel: "view repo", size: 108, speed: 0.0003,
-  },
-  {
-    id: "09", name: "Trading Scanner", teaser: "Paper trading\nresearch system", bg: drawTrading,
-    desc: ["Systematic paper-trading research engine on the Alpaca API.", "VWAP mean-reversion and options put-credit-spread strategies, vectorized backtesting, FIFO-reconciled P&L.", "Locked promotion bar — profit factor ≥ 1.3 and ≥ 100 closed trades — before any real capital."],
-    tags: ["Python", "Alpaca API", "backtesting", "options", "quant"],
-    link: "https://github.com/thesquirrel437fr/trading-scanner", linkLabel: "view repo", size: 104, speed: 0.00038,
-  },
-  {
-    id: "10", name: "School Network Ops", teaser: "486 hosts\n26 APs · live map", bg: drawNetOps,
-    desc: ["Single-pane dashboard watching ~486 hosts, 26 APs, and 12+ managed switches on a 30-second self-refresh.", "Profiled every switch over SSH — asyncssh with legacy diffie-hellman-group14 + ssh-rsa, since modern paramiko won’t talk to this gear.", "MAC-to-user identity chain: DHCP lease → auth session → AD event log → NetBIOS → Aruba client list.", "Student watchlist survives ChromeOS MAC randomization; VPN-suspect detection, top-talker rankings, per-device kill toggles."],
-    tags: ["Python", "asyncssh", "SSH", "networking", "identity tracking", "dashboards", "Aruba", "sysadmin"],
-    link: "#", linkLabel: "details", size: 104, speed: 0.0004,
-  },
-  {
-    id: "11", name: "AI Filter Engine", teaser: "9,000+ sites\nagent-controlled", bg: drawNetFilter,
-    desc: ["An AI agent (Hermes) drives the entire content filter — it reverse-engineered the vendor’s undocumented REST API and manages auth/token lifecycle, device registration, policy reads, and signature + URL-pool updates.", "9,000+ sites blocked and enforced by policy (not just logged), organized into URL pools across the whole campus.", "Killswitch V1 → V2: rebuilt from 403+ domains / 17 signature classes into a gaming–streaming–social model that carves out YouTube, Instagram, and Spotify so classes stay functional.", "VPN-proof filtering: multi-subagent research to block the full VPN / proxy / tunnel surface — NordVPN, ExpressVPN, ProtonVPN, Surfshark, Tor, WireGuard, WARP — while keeping Tailscale open for staff.", "Per-student, per-class-period default-deny whitelisting, MAC mapped to student via DHCP + Linewize.", "Blocked-site alerting with identity resolution, per-device killswitch, and a CIPA compliance audit with AI-tool allow/deny tuning."],
-    tags: ["Python", "AI agents", "Hermes", "content filtering", "VPN blocking", "CIPA", "network security"],
-    link: "#", linkLabel: "details", size: 108, speed: 0.00034,
-  },
-  {
-    id: "12", name: "WallaWallaCaf", teaser: "Live campus dining\nratings · Plan B", bg: drawWallacaf,
-    desc: ["Fan-made parody web app answering one question: should you eat at the caf today?",
-      "Live daily scores and dish-by-dish 'evidence' ratings, plus a drag-to-vote student scoreboard with verdicts and roasts.",
-      "'Plan B' mode pulls real shelf prices from the local Walmart to build DIY meal kits and do the per-meal math.",
-      "'Escape routes' directory of cheap eats nearby, with hours and pricing.",
-      "Single-page app with PWA icons, Google Analytics, and live-menu integration wired for real dining-hall data."],
-    tags: ["web app", "JavaScript", "SPA", "UX", "PWA", "data viz"],
-    link: "https://wallawallacaf.tech/", linkLabel: "visit site", size: 102, speed: 0.00036,
-  },
-];
-
-// ─── TWEAK DEFAULTS ──────────────────────────────────────────────
-const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "orbitSpeed": 20,
-  "ringRadius": 185,
-  "bubbleScale": 1.2,
-  "glowIntensity": 3,
-  "direction": "CW"
-}/*EDITMODE-END*/;
-
-let tweaks = Object.assign({}, TWEAK_DEFAULTS);
-
-// ─── ORBIT RING SETUP ────────────────────────────────────────────
-const stage  = document.getElementById('orbit-stage');
-const canvas = document.getElementById('orbit-canvas');
-const ctx    = canvas.getContext('2d');
-const N = PROJECTS.length;
-
-// Rigid ring: single shared angle, bubbles evenly spaced by 2π/N
-let ringAngle = 0;
-
-// Create DOM bubbles
-const bubbleEls = PROJECTS.map((p, i) => {
-  const el = document.createElement('div');
-  el.className = 'project-bubble';
-  el.style.width  = p.size + 'px';
-  el.style.height = p.size + 'px';
-  el.innerHTML = `<div class="bubble-inner">
-    <div class="bubble-num">${p.id} /</div>
-    <div class="bubble-name">${p.name}</div>
-    <div class="bubble-teaser">${p.teaser.replace('\n','<br>')}</div>
-  </div>`;
-  el.addEventListener('click', () => openProject(i));
-  stage.appendChild(el);
-  return el;
-});
-
-function resizeCanvas() {
-  canvas.width  = stage.offsetWidth;
-  canvas.height = stage.offsetHeight;
-}
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
-
-// ─── ANIMATION ───────────────────────────────────────────────────
-let lastTs = null;
-
-function animate(ts) {
-  const dt = lastTs ? Math.min(ts - lastTs, 50) : 16;
-  lastTs = ts;
-
-  // Speed: tweaks.orbitSpeed maps 1–20 → very slow to moderate
-  // 4 (default) ≈ one full rotation every ~25 seconds
-  const RAD_PER_MS = (tweaks.orbitSpeed / 100000);
-  const dir = tweaks.direction === 'CCW' ? -1 : 1;
-  ringAngle += dir * RAD_PER_MS * dt;
-
-  const R  = tweaks.ringRadius;
-  const cx = canvas.width  / 2;
-  const cy = canvas.height / 2;
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  // Glow ring
-  const glowA = 0.10 * tweaks.glowIntensity;
-  const grad = ctx.createRadialGradient(cx, cy, R - 6, cx, cy, R + 6);
-  grad.addColorStop(0,   `rgba(245,165,36,${glowA * 0.4})`);
-  grad.addColorStop(0.5, `rgba(245,165,36,${glowA})`);
-  grad.addColorStop(1,   `rgba(245,165,36,${glowA * 0.4})`);
-  ctx.beginPath();
-  ctx.arc(cx, cy, R, 0, Math.PI * 2);
-  ctx.strokeStyle = grad;
-  ctx.lineWidth = 10;
-  ctx.stroke();
-
-  // Dashed ring outline
-  ctx.beginPath();
-  ctx.arc(cx, cy, R, 0, Math.PI * 2);
-  ctx.strokeStyle = `rgba(245,165,36,${0.15 * tweaks.glowIntensity})`;
-  ctx.lineWidth = 1;
-  ctx.setLineDash([4, 10]);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Position bubbles — evenly spaced, rigid ring
-  bubbleEls.forEach((el, i) => {
-    const angle = ringAngle + (2 * Math.PI / N) * i;
-    const x = cx + R * Math.cos(angle);
-    const y = cy + R * Math.sin(angle);
-    const s = PROJECTS[i].size * tweaks.bubbleScale;
-    el.style.width  = s + 'px';
-    el.style.height = s + 'px';
-    el.style.left   = (x - s / 2) + 'px';
-    el.style.top    = (y - s / 2) + 'px';
-  });
-
-  requestAnimationFrame(animate);
-}
-requestAnimationFrame(animate);
-
-// ─── OVERLAY ─────────────────────────────────────────────────────
-const overlay      = document.getElementById('project-overlay');
-const overlayBg    = document.getElementById('overlay-bg');
-const overlayNum   = document.getElementById('overlay-num');
-const overlayTitle = document.getElementById('overlay-title');
-const overlayDesc  = document.getElementById('overlay-desc');
-const overlayTags  = document.getElementById('overlay-tags');
-const overlayLink  = document.getElementById('overlay-link');
-const overlayClose = document.getElementById('overlay-close');
-
-let activeBgRaf = null;
-
-function stopBgAnim() {
-  if (activeBgRaf) { cancelAnimationFrame(activeBgRaf); activeBgRaf = null; }
-}
-
-function openProject(i) {
-  const p = PROJECTS[i];
-  overlayNum.textContent   = `— project ${p.id} of ${N}`;
-  overlayTitle.textContent = p.name;
-  overlayDesc.innerHTML = '';
-  p.desc.forEach(b => {
-    const li = document.createElement('li');
-    li.textContent = b;
-    overlayDesc.appendChild(li);
-  });
-  overlayTags.innerHTML    = p.tags.map(t => `<span class="overlay-tag">${t}</span>`).join('');
-  overlayLink.href         = p.link;
-  overlayLink.textContent  = p.linkLabel + ' →';
-
-  stopBgAnim();
-  // Clear old canvas
-  const old = overlayBg.querySelector('canvas');
-  if (old) old.remove();
-  overlayBg.style.cssText = '';
-
-  // Unique background per project
-  p.bg(overlayBg);
-
-  overlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeOverlay() {
-  overlay.classList.remove('open');
-  document.body.style.overflow = '';
-  setTimeout(stopBgAnim, 450);
-}
-overlayClose.addEventListener('click', closeOverlay);
-overlayBg.addEventListener('click', closeOverlay);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOverlay(); });
-
-// Helper: make a full-bleed canvas inside a container
-function makeCanvas(container) {
-  const cv = document.createElement('canvas');
-  cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;';
-  container.appendChild(cv);
-  return cv;
-}
-
-// ─── BG 01: FORENSICS — green terminal scanlines + scrolling log ───
-function drawForensics(container) {
-  container.style.background = '#010b01';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  const LINES = [
-    'May 12 02:11:43 sshd[1337]: Failed password for root',
-    'May 12 02:11:44 sshd[1337]: Failed password for admin',
-    'May 12 02:11:45 sshd[1338]: Accepted password for backup',
-    'May 12 02:12:01 sudo: backup : TTY=pts/1 ; PWD=/home/backup ; USER=root',
-    'May 12 02:12:44 auditd: SYSCALL arch=x86_64 syscall=59 a0=/bin/bash',
-    'May 12 02:13:11 sshd[1399]: channel 0: open session PIVOT 127.0.0.1',
-    'May 12 02:14:30 rsync: exfil staging 103 files to /tmp/.hidden/',
-    'alert tcp any any -> $HOME_NET 22 (msg:"SSH Brute Force"; threshold:20;)',
-    'MITRE T1110 — Brute Force: Password Guessing',
-    'MITRE T1078 — Valid Accounts: Local Accounts',
-    'MITRE T1548 — Abuse Elevation Control Mechanism',
-    'MITRE T1041 — Exfiltration Over C2 Channel',
-    '[!] HIPAA breach window: 14 minutes undetected',
-  ];
-  let scrollY = 0;
-  let t = 0;
-  function frame() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    const W = cv.width, H = cv.height;
-    c.fillStyle = '#010b01';
-    c.fillRect(0,0,W,H);
-    // scanlines
-    for (let y = 0; y < H; y += 3) {
-      c.fillStyle = 'rgba(0,0,0,0.18)';
-      c.fillRect(0, y, W, 1);
-    }
-    // glow fog
-    const fog = c.createRadialGradient(W*0.3,H*0.4,0,W*0.3,H*0.4,W*0.6);
-    fog.addColorStop(0,'rgba(0,255,60,0.04)');
-    fog.addColorStop(1,'transparent');
-    c.fillStyle = fog;
-    c.fillRect(0,0,W,H);
-
-    c.font = '13px "JetBrains Mono", monospace';
-    const lineH = 22;
-    const totalH = LINES.length * lineH;
-    scrollY = (scrollY + 0.4) % totalH;
-
-    LINES.forEach((line, i) => {
-      const y = ((i * lineH) - scrollY + totalH * 2) % (totalH + H);
-      if (y < -lineH || y > H + lineH) return;
-      const isMitre = line.startsWith('MITRE');
-      const isAlert = line.startsWith('alert') || line.startsWith('[!]');
-      c.fillStyle = isMitre ? 'rgba(245,165,36,0.55)' : isAlert ? 'rgba(255,80,80,0.6)' : 'rgba(0,255,60,0.45)';
-      c.fillText(line, 32, y + 40);
-    });
-    // cursor blink
-    if (Math.floor(t / 30) % 2 === 0) {
-      c.fillStyle = 'rgba(0,255,60,0.8)';
-      c.fillRect(32, 42 + (LINES.length * lineH - scrollY + lineH) % (totalH + H), 8, 14);
-    }
-    t++;
-    activeBgRaf = requestAnimationFrame(frame);
-  }
-  activeBgRaf = requestAnimationFrame(frame);
-}
-
-// ─── BG 02: LLM — purple neural net ─────────────────────────────
-function drawLLM(container) {
-  container.style.background = '#060412';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  let nodes = [];
-  function init() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    nodes = Array.from({length: 50}, () => ({
-      x: Math.random(), y: Math.random(),
-      vx: (Math.random()-0.5)*0.00025, vy: (Math.random()-0.5)*0.00025,
-      r: 1.5 + Math.random() * 3,
-      pulse: Math.random() * Math.PI * 2,
-    }));
-  }
-  init();
-  function frame() {
-    if (Math.abs(cv.width - cv.offsetWidth) > 20) init();
-    const W = cv.width, H = cv.height;
-    c.fillStyle = 'rgba(6,4,18,0.35)';
-    c.fillRect(0,0,W,H);
-    nodes.forEach(n => {
-      n.x = (n.x + n.vx + 1) % 1;
-      n.y = (n.y + n.vy + 1) % 1;
-      n.pulse += 0.025;
-    });
-    nodes.forEach((a, i) => {
-      nodes.slice(i+1).forEach(b => {
-        const dx=(a.x-b.x)*W, dy=(a.y-b.y)*H;
-        const d = Math.sqrt(dx*dx+dy*dy);
-        if (d < 130) {
-          c.beginPath();
-          c.moveTo(a.x*W, a.y*H); c.lineTo(b.x*W, b.y*H);
-          c.strokeStyle = `rgba(160,80,255,${0.22*(1-d/130)})`;
-          c.lineWidth = 0.8; c.stroke();
-        }
-      });
-      const glow = 0.5 + 0.5 * Math.sin(a.pulse);
-      c.beginPath();
-      c.arc(a.x*W, a.y*H, a.r * (1 + 0.3 * glow), 0, Math.PI*2);
-      c.fillStyle = `rgba(180,90,255,${0.5 + 0.3*glow})`;
-      c.fill();
-    });
-    activeBgRaf = requestAnimationFrame(frame);
-  }
-  activeBgRaf = requestAnimationFrame(frame);
-}
-
-// ─── BG 04: GAME — pixel dungeon grid ────────────────────────────
-function drawGame(container) {
-  container.style.background = '#07050e';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  const TILE = 24;
-  let grid = [], W2 = 0, H2 = 0;
-  const COLORS = ['#1a0f35','#251545','#170c30','#2a1a50','#0f0920'];
-  const BRIGHT = ['rgba(120,60,220,0.7)','rgba(80,40,180,0.5)','rgba(160,80,255,0.4)'];
-  function initGrid() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    W2 = cv.width; H2 = cv.height;
-    const cols = Math.ceil(W2/TILE)+1, rows = Math.ceil(H2/TILE)+1;
-    grid = Array.from({length:rows}, () =>
-      Array.from({length:cols}, () => ({
-        on: Math.random() < 0.55,
-        color: COLORS[Math.floor(Math.random()*COLORS.length)],
-        pulse: Math.random()*Math.PI*2, speed: 0.02+Math.random()*0.03,
-      }))
-    );
-  }
-  initGrid();
-  let t = 0;
-  function frame() {
-    if (Math.abs(cv.width - cv.offsetWidth) > 20) initGrid();
-    c.fillStyle = '#07050e'; c.fillRect(0,0,W2,H2);
-    grid.forEach((row, r) => row.forEach((cell, col) => {
-      if (!cell.on) return;
-      cell.pulse += cell.speed;
-      const alpha = 0.3 + 0.3 * Math.sin(cell.pulse);
-      c.fillStyle = cell.color.replace(')',`,${alpha})`).replace('rgb','rgba');
-      c.fillRect(col*TILE, r*TILE, TILE-1, TILE-1);
-    }));
-    // Animated sprite placeholder — small blinking square
-    const sx = (Math.floor(t/8) % (Math.floor(W2/TILE)-2) + 1) * TILE;
-    const sy = Math.floor(H2/2/TILE)*TILE;
-    c.fillStyle = 'rgba(245,165,36,0.9)';
-    c.fillRect(sx+4, sy+4, 14, 14);
-    c.fillStyle = 'rgba(255,200,80,0.7)';
-    c.fillRect(sx+7, sy+4, 5, 5);
-    t++;
-    activeBgRaf = requestAnimationFrame(frame);
-  }
-  activeBgRaf = requestAnimationFrame(frame);
-}
-
-// ─── BG 04: HOME LAB — server rack + terminal tiles ──────────────
-function drawHomeLab(container) {
-  container.style.background = '#010601';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  let t = 0;
-  const TERMS = [
-    { x: 0.08, y: 0.12, w: 0.38, h: 0.35, lines: ['root@kali:~# nmap -sV 10.0.0.0/24','Starting Nmap 7.94 ...','80/tcp  open  http   Apache','443/tcp open  ssl    nginx','22/tcp  open  ssh    OpenSSH','Nmap done: 3 hosts up'], color: 'rgba(0,220,60,0.55)' },
-    { x: 0.55, y: 0.08, w: 0.38, h: 0.35, lines: ['[SURICATA] alert tcp any -> $HOME','[SURICATA] ET SCAN NMAP','[SURICATA] SSH Brute Force','[auditd] SYSCALL execve /bin/bash','[auditd] uid=0 gid=0'], color: 'rgba(255,180,60,0.45)' },
-    { x: 0.08, y: 0.58, w: 0.38, h: 0.35, lines: ['$ vmrun list','[VM: poseidon  · debian 13] RUNNING','[VM: jp-morgan · debian 13] RUNNING','autostart: at boot · headless','GPU: RTX 3080  ·  host: win11'], color: 'rgba(100,180,255,0.45)' },
-    { x: 0.55, y: 0.50, w: 0.38, h: 0.42, lines: ['$ tailscale status','firestorm  windows  ONLINE','frmayte    macOS    ollama :11434','poseidon   linux    ONLINE','jp-morgan  linux    ONLINE','[GRANTS] tagged hosts: listed ports only'], color: 'rgba(180,100,255,0.45)' },
-  ];
-  function frame() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    const W = cv.width, H = cv.height;
-    c.fillStyle = '#010601'; c.fillRect(0,0,W,H);
-    // scanlines
-    for (let y=0;y<H;y+=3){c.fillStyle='rgba(0,0,0,0.12)';c.fillRect(0,y,W,1);}
-    TERMS.forEach(term=>{
-      const tx=term.x*W, ty=term.y*H, tw=term.w*W, th=term.h*H;
-      c.fillStyle='rgba(0,0,0,0.5)'; c.fillRect(tx,ty,tw,th);
-      c.strokeStyle='rgba(0,255,60,0.15)'; c.lineWidth=1; c.strokeRect(tx,ty,tw,th);
-      c.font='11px "JetBrains Mono",monospace'; c.fillStyle=term.color;
-      term.lines.forEach((line,i)=>{c.fillText(line,tx+12,ty+22+i*18);});
-      // blinking cursor
-      if(Math.floor(t/25)%2===0){c.fillStyle=term.color;c.fillRect(tx+12+term.lines[0].length*6.7,ty+9,7,13);}
-    });
-    // LED blink on "rack"
-    for(let i=0;i<8;i++){
-      const lx=W*0.92, ly=H*(0.1+i*0.1);
-      c.beginPath(); c.arc(lx,ly,3,0,Math.PI*2);
-      c.fillStyle=Math.sin(t*0.05+i)*0.5>0?'rgba(0,255,60,0.7)':'rgba(0,255,60,0.15)'; c.fill();
-    }
-    t++;
-    activeBgRaf = requestAnimationFrame(frame);
-  }
-  activeBgRaf = requestAnimationFrame(frame);
-}
-
-// ─── BG 06: RUBIK — colored squares algorithmic rotation ──────────
-function drawRubik(container) {
-  container.style.background = '#020208';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  const COLS = ['rgba(200,50,50,0.9)','rgba(50,180,50,0.9)','rgba(50,100,220,0.9)','rgba(240,200,20,0.9)','rgba(240,120,20,0.9)','rgba(240,240,240,0.9)'];
-  let squares = [], t=0;
-  function init(){
-    cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;
-    squares=Array.from({length:24},(_,i)=>({
-      x:0.05+Math.random()*0.9,y:0.05+Math.random()*0.9,
-      s:8+Math.random()*16, r:Math.random()*Math.PI*2,
-      vr:(Math.random()-0.5)*0.015, color:COLS[i%COLS.length],
-      pulse:Math.random()*Math.PI*2
-    }));
-  }
-  init();
-  function frame(){
-    if(Math.abs(cv.width-cv.offsetWidth)>20)init();
-    const W=cv.width,H=cv.height;
-    c.fillStyle='rgba(2,2,8,0.4)';c.fillRect(0,0,W,H);
-    squares.forEach(s=>{
-      s.r+=s.vr; s.pulse+=0.03;
-      c.save();c.translate(s.x*W,s.y*H);c.rotate(s.r);
-      const alpha=0.4+0.4*Math.sin(s.pulse);
-      c.fillStyle=s.color.replace('0.9',alpha.toFixed(2));c.fillRect(-s.s,-s.s,s.s*2,s.s*2);
-      c.strokeStyle='rgba(255,255,255,0.2)';c.lineWidth=1;c.strokeRect(-s.s,-s.s,s.s*2,s.s*2);
-      c.restore();
-    });
-    t++;
-    activeBgRaf=requestAnimationFrame(frame);
-  }
-  activeBgRaf=requestAnimationFrame(frame);
-}
-
-// ─── BG 09: SHORTFORM — film strip + video editing timeline ───────
-function drawShortForm(container) {
-  container.style.background = '#03020a';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  let t = 0;
-  const stars = Array.from({length:50}, () => ({
-    x: Math.random(), y: Math.random(), r: Math.random()*1.8+0.4, tw: Math.random()*Math.PI*2,
-  }));
-  function frame() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    const W = cv.width, H = cv.height;
-    c.fillStyle = '#03020a'; c.fillRect(0,0,W,H);
-    // Stars
-    stars.forEach(s => {
-      s.tw+=0.015;
-      c.beginPath();c.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);
-      c.fillStyle=`rgba(160,140,255,${0.25+0.3*Math.sin(s.tw)})`;c.fill();
-    });
-    // Film strip top
-    const stripY1 = H*0.12, stripH = 50;
-    c.fillStyle='rgba(10,8,30,0.8)';c.fillRect(0,stripY1,W,stripH);
-    c.strokeStyle='rgba(120,100,200,0.2)';c.lineWidth=1;c.strokeRect(0,stripY1,W,stripH);
-    for(let x=(t*2)%80-80;x<W+80;x+=80){
-      c.fillStyle='#03020a';c.fillRect(x+10,stripY1+6,8,8);
-      c.fillRect(x+10,stripY1+stripH-14,8,8);
-    }
-    // Waveform in middle
-    const wy=H*0.45, wa=H*0.12;
-    c.beginPath();
-    for(let x=0;x<=W;x+=3){
-      const y=wy+Math.sin(x*0.02+t*0.06)*wa+Math.sin(x*0.05+t*0.04)*wa*0.5;
-      x===0?c.moveTo(x,y):c.lineTo(x,y);
-    }
-    c.strokeStyle='rgba(245,165,36,0.5)';c.lineWidth=2;c.stroke();
-    c.beginPath();
-    for(let x=0;x<=W;x+=3){
-      const y=wy+Math.cos(x*0.03+t*0.05+1)*wa*0.6;
-      x===0?c.moveTo(x,y):c.lineTo(x,y);
-    }
-    c.strokeStyle='rgba(160,100,255,0.35)';c.lineWidth=1.5;c.stroke();
-    // Timeline cursor
-    const cx=(t*1.5)%W;
-    c.strokeStyle='rgba(255,60,60,0.6)';c.lineWidth=2;
-    c.beginPath();c.moveTo(cx,stripY1);c.lineTo(cx,stripY1+stripH);c.stroke();
-    c.beginPath();c.moveTo(cx,H*0.8);c.lineTo(cx,H*0.88);c.stroke();
-    c.fillStyle='rgba(255,60,60,0.8)';
-    c.beginPath();c.arc(cx,H*0.84,6,0,Math.PI*2);c.fill();
-    // Glow
-    const glow=c.createRadialGradient(cx,wy,0,cx,wy,W*0.3);
-    glow.addColorStop(0,'rgba(245,165,36,0.07)');glow.addColorStop(1,'transparent');
-    c.fillStyle=glow;c.fillRect(0,0,W,H);
-    t++;
-    activeBgRaf=requestAnimationFrame(frame);
-  }
-  activeBgRaf=requestAnimationFrame(frame);
-}
-
-// ─── BG 10: TRADING — candlestick chart ───────────────────────────
-function drawTrading(container) {
-  container.style.background = '#010508';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  let t = 0, candles = [];
-  function init(){
-    cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;
-    const cols=Math.floor(cv.width/16);
-    let price=0.5;
-    candles=Array.from({length:cols},()=>{
-      const open=price, close=open+(Math.random()-0.48)*0.04;
-      const high=Math.max(open,close)+Math.random()*0.02;
-      const low=Math.min(open,close)-Math.random()*0.02;
-      price=close+(Math.random()-0.5)*0.015;
-      price=Math.max(0.15,Math.min(0.85,price));
-      return{open,close,high,low,green:close>=open};
-    });
-  }
-  init();
-  function frame(){
-    if(Math.abs(cv.width-cv.offsetWidth)>20)init();
-    const W=cv.width,H=cv.height;
-    c.fillStyle='rgba(1,5,8,0.5)';c.fillRect(0,0,W,H);
-    // Grid
-    c.strokeStyle='rgba(255,255,255,0.04)';c.lineWidth=1;
-    for(let y=0;y<H;y+=H/6){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
-    // Shift candles
-    if(t%4===0){candles.shift();const last=candles[candles.length-1];
-      const close=last.close+(Math.random()-0.48)*0.04;
-      const p=Math.max(0.15,Math.min(0.85,close));
-      candles.push({open:last.close,close:p,high:Math.max(last.close,p)+Math.random()*0.02,low:Math.min(last.close,p)-Math.random()*0.02,green:p>=last.close});
-    }
-    // Draw candles
-    const startX=W-candles.length*16;
-    candles.forEach((cnd,i)=>{
-      const x=startX+i*16, bodyH=Math.abs(cnd.open-cnd.close)*H;
-      const y=H-Math.max(cnd.open,cnd.close)*H;
-      const color=cnd.green?'rgba(0,200,100,0.7)':'rgba(240,60,60,0.7)';
-      // Wick
-      c.beginPath();c.moveTo(x+7.5, H-cnd.high*H);c.lineTo(x+7.5, H-cnd.low*H);
-      c.strokeStyle=color;c.lineWidth=1;c.stroke();
-      // Body
-      c.fillStyle=color;c.fillRect(x+2, y, 11, Math.max(1,bodyH));
-    });
-    // Price line (VWAP)
-    const vwapY=H*0.48;
-    c.setLineDash([6,8]);c.beginPath();c.moveTo(0,vwapY);c.lineTo(W,vwapY);
-    c.strokeStyle='rgba(245,165,36,0.3)';c.lineWidth=1.5;c.stroke();c.setLineDash([]);
-    t++;
-    activeBgRaf=requestAnimationFrame(frame);
-  }
-  activeBgRaf=requestAnimationFrame(frame);
-}
-
-// ─── BG 12: NETOPS — live network monitor / switch port dashboard ───
-function drawNetOps(container) {
-  container.style.background = '#030b12';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  const hosts = Array.from({length:40}, () => ({
-    x: 0.08+Math.random()*0.84, y: 0.12+Math.random()*0.76,
-    r: 1.5+Math.random()*2.5,
-    vlan: [10,30,40,45,50,99][Math.floor(Math.random()*6)],
-    online: Math.random()>0.2,
-    vpn: Math.random()<0.08,
-  }));
-  const ports = Array.from({length:12}, () => ({ active: Math.random()>0.5 }));
-  let t = 0;
-  function frame() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    const W = cv.width, H = cv.height;
-    c.fillStyle = 'rgba(3,11,18,0.35)'; c.fillRect(0,0,W,H);
-    // Grid
-    c.strokeStyle = 'rgba(40,120,255,0.05)'; c.lineWidth = 1;
-    for(let x=0;x<W;x+=70){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
-    for(let y=0;y<H;y+=70){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
-    // Top status bar
-    c.fillStyle = 'rgba(0,200,255,0.75)';
-    c.font = '11px "JetBrains Mono",monospace';
-    c.fillText(`NETOPS  ·  ${486 + Math.floor(Math.sin(t*0.05)*4)} HOSTS  ·  26 APs  ·  12 SWITCHES`, 20, 28);
-    c.fillStyle = 'rgba(0,200,255,0.35)';
-    c.fillText('LIVE 30s REFRESH', 20, 44);
-    // VLAN legend
-    const vlans = [[10,'#3df','SAAstaff'],[30,'#6f6','HS'],[40,'#fc3','MS'],[45,'#f96','EL'],[50,'#c9f','VOICE'],[99,'#888','GUEST']];
-    let lx = W-230;
-    vlans.forEach(v => {
-      c.fillStyle = v[1];
-      c.font = '9px "JetBrains Mono",monospace';
-      c.fillText(`${v[0]} ${v[2]}`, lx, 28);
-      lx += 36;
-    });
-    // Hosts
-    hosts.forEach(h => {
-      const hx=h.x*W, hy=h.y*H;
-      const blip = h.online ? (Math.random()>0.97 ? 3 : 0) : 0;
-      if (h.online) {
-        const color = h.vpn ? 'rgba(255,80,80,0.85)' : 'rgba(0,200,255,0.75)';
-        c.fillStyle = color;
-        c.beginPath(); c.arc(hx,hy,h.r+blip,0,Math.PI*2); c.fill();
-        // ping ring on random hosts
-        if (Math.random()>0.99) {
-          c.beginPath(); c.arc(hx,hy,6+(t%20),0,Math.PI*2);
-          c.strokeStyle = h.vpn?'rgba(255,80,80,0.4)':'rgba(0,200,255,0.3)'; c.lineWidth=1; c.stroke();
-        }
-      } else {
-        c.fillStyle = 'rgba(90,110,130,0.35)';
-        c.beginPath(); c.arc(hx,hy,h.r,0,Math.PI*2); c.fill();
-      }
-    });
-    // Switch rack on right edge
-    const sw = 70, sh = 16, sx = W-sw-16, sy = H-12*22-20;
-    c.fillStyle = 'rgba(0,200,255,0.08)';
-    c.fillRect(sx-8, sy-18, sw+16, ports.length*22+10);
-    c.strokeStyle = 'rgba(0,200,255,0.3)'; c.lineWidth = 1;
-    c.strokeRect(sx-8, sy-18, sw+16, ports.length*22+10);
-    ports.forEach((p,i) => {
-      const py = sy + i*22;
-      c.fillStyle = p.active ? 'rgba(0,255,170,0.9)' : 'rgba(120,140,160,0.3)';
-      c.fillRect(sx, py, 10, 10);
-      c.fillStyle = 'rgba(0,200,255,0.45)';
-      c.font = '8px "JetBrains Mono",monospace';
-      c.fillText(`SW${String(i+1).padStart(2,'0')}`, sx+16, py+9);
-    });
-    // Scan sweep
-    const sweep = (t*1.2)%360;
-    const cx = W*0.5, cy = H*0.5, sr = Math.min(W,H)*0.35;
-    c.beginPath(); c.moveTo(cx,cy);
-    c.lineTo(cx+Math.cos(sweep*Math.PI/180)*sr, cy+Math.sin(sweep*Math.PI/180)*sr);
-    c.strokeStyle = 'rgba(0,255,170,0.10)'; c.lineWidth = 18; c.stroke();
-    t++;
-    activeBgRaf = requestAnimationFrame(frame);
-  }
-  activeBgRaf = requestAnimationFrame(frame);
-}
-
-
-// ─── BG 13: NETFILTER — AI content-filter firewall gate ───
-function drawNetFilter(container) {
-  container.style.background = '#08030a';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  const domains = ['youtube.com','netflix.com','twitch.tv','instagram.com','spotify.com','nordvpn.com','proton.me','discord.com','roblox.com','fortnite.com','torproject.org','expressvpn.com','surfshark.com','whatsapp.com'];
-  const reqs = Array.from({length:16}, () => ({
-    domain: domains[Math.floor(Math.random()*domains.length)],
-    y: 0.1+Math.random()*0.8,
-    speed: 0.0008+Math.random()*0.0012,
-    allow: Math.random() < 0.35,
-    x: 0.02+Math.random()*0.45,
-  }));
-  let t = 0;
-  function frame() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    const W = cv.width, H = cv.height;
-    c.fillStyle = 'rgba(8,3,10,0.35)'; c.fillRect(0,0,W,H);
-    c.strokeStyle = 'rgba(255,80,140,0.05)'; c.lineWidth = 1;
-    for(let x=0;x<W;x+=50){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
-    for(let y=0;y<H;y+=50){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
-    c.fillStyle = 'rgba(255,120,160,0.8)';
-    c.font = '11px "JetBrains Mono",monospace';
-    c.fillText('AI FILTER ENGINE  ·  ' + (9000 + Math.floor(t*0.3)) + ' SITES BLOCKED', 20, 28);
-    c.fillStyle = 'rgba(255,120,160,0.35)';
-    c.fillText('POLICY · URL POOLS · KILLSWITCH', 20, 44);
-    const gx = W*0.5, gy = H*0.5;
-    const pulse = 1 + Math.sin(t*0.05)*0.1;
-    c.beginPath(); c.arc(gx,gy,30*pulse,0,Math.PI*2);
-    c.fillStyle = 'rgba(255,80,140,0.15)'; c.fill();
-    c.strokeStyle = 'rgba(255,80,140,0.7)'; c.lineWidth = 2; c.stroke();
-    c.fillStyle = 'rgba(255,150,180,0.9)';
-    c.font = 'bold 11px "JetBrains Mono",monospace';
-    c.textAlign = 'center';
-    c.fillText('AI', gx, gy+4);
-    c.textAlign = 'left';
-    reqs.forEach(r => {
-      r.x += r.speed;
-      if (r.x > 0.98) { r.x = 0.02; r.domain = domains[Math.floor(Math.random()*domains.length)]; r.allow = Math.random()<0.35; }
-      const rx = r.x*W, ry = r.y*H;
-      c.beginPath(); c.moveTo(rx,ry); c.lineTo(gx,gy);
-      c.strokeStyle = 'rgba(255,120,160,0.12)'; c.lineWidth = 0.6; c.stroke();
-      c.font = '9px "JetBrains Mono",monospace';
-      c.fillStyle = r.allow ? 'rgba(0,255,170,0.7)' : 'rgba(255,80,80,0.7)';
-      c.fillText(r.domain, rx, ry);
-      if (r.x > 0.52) {
-        c.fillStyle = r.allow ? 'rgba(0,255,170,0.85)' : 'rgba(255,80,80,0.85)';
-        c.font = '9px "JetBrains Mono",monospace';
-        c.fillText(r.allow?'ALLOW':'BLOCK', rx, ry+14);
-      }
-    });
-    t++;
-    activeBgRaf = requestAnimationFrame(frame);
-  }
-  activeBgRaf = requestAnimationFrame(frame);
-}
-
-
-// ─── BG 14: WALLAWALLACAF — live cafeteria scoreboard ───
-function drawWallacaf(container) {
-  container.style.background = '#201e1d';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  const dishes = ['mac & cheese','veggie burger','tater tots','pho bar','pizza slice','salad bar','chicken bowl','taco tues'];
-  const votes = Array.from({length: 9}, () => ({
-    dish: dishes[Math.floor(Math.random()*dishes.length)],
-    y: 0.15+Math.random()*0.7,
-    speed: 0.0006+Math.random()*0.0011,
-    x: 0.02+Math.random()*0.4,
-    score: 4+Math.floor(Math.random()*7),
-    good: Math.random() > 0.5,
-  }));
-  let t = 0;
-  function frame() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    const W = cv.width, H = cv.height;
-    c.fillStyle = 'rgba(32,30,29,0.35)'; c.fillRect(0,0,W,H);
-    c.fillStyle = 'rgba(236,48,19,0.9)';
-    c.font = 'bold 12px "JetBrains Mono",monospace';
-    c.fillText('WALLAWALLACAF  ·  SHOULD YOU EAT AT THE CAF TODAY?', 20, 30);
-    c.fillStyle = 'rgba(236,48,19,0.4)';
-    c.font = '10px "JetBrains Mono",monospace';
-    c.fillText('LIVE STUDENT SCORES · PLAN B: WALMART KITS', 20, 46);
-    const gx = W*0.72, gy = H*0.42;
-    const score = 5.5 + Math.sin(t*0.03)*2.5;
-    c.beginPath(); c.arc(gx, gy, 52, 0, Math.PI*2);
-    c.strokeStyle = 'rgba(236,48,19,0.7)'; c.lineWidth = 2; c.stroke();
-    c.fillStyle = 'rgba(236,48,19,0.12)'; c.fill();
-    c.fillStyle = 'rgba(245,165,36,0.95)';
-    c.font = 'bold 30px "JetBrains Mono",monospace';
-    c.textAlign = 'center';
-    c.fillText(score.toFixed(1), gx, gy+6);
-    c.font = '10px "JetBrains Mono",monospace';
-    c.fillStyle = 'rgba(236,48,19,0.8)';
-    c.fillText('CAF SCORE / 10', gx, gy+24);
-    c.textAlign = 'left';
-    votes.forEach(v => {
-      v.x += v.speed;
-      if (v.x > 0.95) { v.x = 0.02; v.dish = dishes[Math.floor(Math.random()*dishes.length)]; v.score = 4+Math.floor(Math.random()*7); v.good = Math.random()>0.5; }
-      const rx = v.x*W, ry = v.y*H;
-      c.font = '11px "JetBrains Mono",monospace';
-      c.fillStyle = v.good ? 'rgba(0,255,170,0.85)' : 'rgba(255,80,80,0.85)';
-      c.fillText((v.good ? '▲ ' : '▽ ') + v.dish + '  ' + v.score + '/10', rx, ry);
-    });
-    t++;
-    activeBgRaf = requestAnimationFrame(frame);
-  }
-  activeBgRaf = requestAnimationFrame(frame);
-}
-
-
-// ─── BG: RISK MATRIX — 5×5 likelihood × impact heat map ───
-function drawRiskMatrix(container) {
-  container.style.background = '#06090d';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  // The seven threats from the report: [label, likelihood, impact]
-  const THREATS = [
-    ['internet attacks', 4, 5], ['outages', 4, 4], ['vendor compromise', 3, 5],
-    ['insider threats', 3, 4], ['lost devices', 4, 3], ['regulatory change', 3, 3],
-    ['removed hardware', 2, 4],
-  ];
-  const CLOCKS = ['NIS2 → BSI  24h', 'GDPR → DPA  72h', 'HITECH → customers  60d'];
-  let t = 0;
-  function frame() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    const W = cv.width, H = cv.height;
-    c.fillStyle = '#06090d'; c.fillRect(0, 0, W, H);
-    c.font = '11px "JetBrains Mono",monospace';
-    c.fillStyle = 'rgba(80,190,210,0.75)';
-    c.fillText('RISK REGISTER  ·  LIKELIHOOD × IMPACT  ·  NIST SP 800-30', 20, 28);
-    const size = Math.min(W * 0.55, H * 0.7);
-    const cell = size / 5;
-    const ox = W * 0.62 - size / 2, oy = H * 0.52 - size / 2;
-    for (let l = 1; l <= 5; l++) {
-      for (let im = 1; im <= 5; im++) {
-        const score = l * im;
-        const x = ox + (im - 1) * cell, y = oy + (5 - l) * cell;
-        const hot = score / 25;
-        c.fillStyle = `rgba(${Math.round(40 + 215 * hot)},${Math.round(150 - 90 * hot)},${Math.round(170 - 140 * hot)},${0.08 + 0.22 * hot})`;
-        c.fillRect(x + 1, y + 1, cell - 2, cell - 2);
-      }
-    }
-    c.fillStyle = 'rgba(80,190,210,0.45)';
-    c.fillText('impact →', ox + size - 64, oy + size + 18);
-    c.save(); c.translate(ox - 10, oy + size); c.rotate(-Math.PI / 2);
-    c.fillText('likelihood →', 0, 0); c.restore();
-    THREATS.forEach(([label, l, im], k) => {
-      const x = ox + (im - 0.5) * cell + ((k % 2) ? 10 : -10);
-      const y = oy + (5 - l + 0.5) * cell + ((k % 3) - 1) * 10;
-      const pulse = 0.5 + 0.5 * Math.sin(t * 0.04 + k);
-      c.beginPath(); c.arc(x, y, 4 + pulse * 3, 0, Math.PI * 2);
-      c.fillStyle = l * im >= 15 ? 'rgba(255,90,70,0.85)' : 'rgba(245,165,36,0.8)'; c.fill();
-      c.font = '9px "JetBrains Mono",monospace';
-      c.fillStyle = 'rgba(230,230,230,0.55)';
-      c.fillText(`${label} ${l * im}`, x + 9, y + 3);
-    });
-    c.font = '10px "JetBrains Mono",monospace';
-    CLOCKS.forEach((txt, k) => {
-      const on = Math.floor(t / 40) % CLOCKS.length === k;
-      c.fillStyle = on ? 'rgba(255,90,70,0.85)' : 'rgba(80,190,210,0.35)';
-      c.fillText(txt, 20, H - 70 + k * 18);
-    });
-    t++;
-    activeBgRaf = requestAnimationFrame(frame);
-  }
-  activeBgRaf = requestAnimationFrame(frame);
-}
-
-
-// ─── BG: EARTHSHAKER — seismograph + passive scan checklist ───
-function drawEarthshaker(container) {
-  container.style.background = '#05070c';
-  const cv = makeCanvas(container);
-  const c = cv.getContext('2d');
-  const CHECKS = ['DNS records', 'TLS certificate', 'security headers', 'CT logs', 'known vulns', 'PDF report'];
-  let t = 0;
-  function frame() {
-    cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-    const W = cv.width, H = cv.height;
-    c.fillStyle = 'rgba(5,7,12,0.5)'; c.fillRect(0, 0, W, H);
-    c.font = '11px "JetBrains Mono",monospace';
-    c.fillStyle = 'rgba(120,170,255,0.75)';
-    c.fillText('EARTHSHAKER SECURITY  ·  FREE PASSIVE SCAN', 20, 28);
-    // Seismograph traces
-    for (let k = 0; k < 3; k++) {
-      const base = H * (0.3 + k * 0.17);
-      c.beginPath();
-      for (let x = 0; x <= W; x += 3) {
-        const quake = Math.exp(-Math.pow(((x + t * 2.2) % (W * 1.3)) - W * 0.6, 2) / 2400);
-        const y = base + Math.sin(x * 0.09 + t * 0.2 + k) * (2 + 26 * quake) + Math.sin(x * 0.31 + k) * 1.5;
-        x === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
-      }
-      c.strokeStyle = k === 1 ? 'rgba(245,165,36,0.55)' : 'rgba(120,170,255,0.3)';
-      c.lineWidth = 1.4; c.stroke();
-    }
-    // Checklist ticking through
-    const step = Math.floor(t / 45) % (CHECKS.length + 3);
-    c.font = '11px "JetBrains Mono",monospace';
-    CHECKS.forEach((name, k) => {
-      const y = H * 0.82 - (CHECKS.length - 1 - k) * 18;
-      const done = k < step, running = k === step;
-      c.fillStyle = done ? 'rgba(0,230,160,0.85)' : running ? 'rgba(245,165,36,0.9)' : 'rgba(120,140,170,0.35)';
-      c.fillText(`${done ? '[ok]' : running ? '[..]' : '[  ]'} ${name}`, W - 230, y);
-    });
-    t++;
-    activeBgRaf = requestAnimationFrame(frame);
-  }
-  activeBgRaf = requestAnimationFrame(frame);
-}
-
-
-// ─── SCROLL REVEAL ───────────────────────────────────────────────
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-// expose tweaks setter for Babel component
-window.__setOrbitTweak = function(key, val) {
-  tweaks[key] = val;
-};
-</script>
-
-<script type="text/babel">
-const { TweaksPanel, TweakSection, TweakSlider, TweakToggle, TweakRadio, useTweaks } = window;
-
-function OrbitTweaks() {
-  const [vals, setTweak] = useTweaks(TWEAK_DEFAULTS);
-
-  function set(key, val) {
-    setTweak(key, val);
-    window.__setOrbitTweak(key, val);
-  }
-
-  return (
-    <TweaksPanel title="Tweaks">
-      <TweakSection label="Orbit">
-        <TweakSlider
-          label="Speed"
-          value={vals.orbitSpeed}
-          min={1} max={20} step={0.5}
-          onChange={v => set('orbitSpeed', v)}
-        />
-        <TweakSlider
-          label="Ring Radius"
-          value={vals.ringRadius}
-          min={160} max={340} step={5}
-          onChange={v => set('ringRadius', v)}
-        />
-        <TweakRadio
-          label="Direction"
-          value={vals.direction}
-          options={['CW','CCW']}
-          onChange={v => set('direction', v)}
-        />
-      </TweakSection>
-      <TweakSection label="Bubbles">
-        <TweakSlider
-          label="Bubble Size"
-          value={vals.bubbleScale}
-          min={0.6} max={1.5} step={0.05}
-          onChange={v => set('bubbleScale', v)}
-        />
-        <TweakSlider
-          label="Glow Intensity"
-          value={vals.glowIntensity}
-          min={0} max={3} step={0.1}
-          onChange={v => set('glowIntensity', v)}
-        />
-      </TweakSection>
-    </TweaksPanel>
-  );
-}
-
-ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<OrbitTweaks />);
-</script>
-<div id="tweaks-root"></div>
+</dialog>
 </body>
 </html>
